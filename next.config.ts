@@ -28,16 +28,16 @@ const nextConfig: NextConfig = {
             value: 'nosniff'
           },
           {
-            key: 'X-Frame-Options',
-            value: 'DENY'
-          },
-          {
             key: 'X-XSS-Protection',
             value: '1; mode=block'
           },
           {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin'
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self' https://*.pages.dev https://localhost:* http://localhost:*"
           }
         ]
       }
