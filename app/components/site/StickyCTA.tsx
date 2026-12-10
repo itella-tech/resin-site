@@ -33,7 +33,7 @@ export function StickyCTA({ bookingHref = "#booking" }: { bookingHref?: string }
       }`}
     >
       <div className="flex gap-2">
-        <PhoneLink className="flex items-center justify-center gap-1 rounded-full border border-ink/20 bg-white px-4 py-3 text-sm font-semibold text-ink">
+        <PhoneLink location="sticky_cta" className="flex items-center justify-center gap-1 rounded-full border border-ink/20 bg-white px-4 py-3 text-sm font-semibold text-ink">
           <Phone className="h-4 w-4" aria-hidden />
           電話
         </PhoneLink>

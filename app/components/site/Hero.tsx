@@ -40,7 +40,7 @@ export function Hero({ eyebrow, title, lead, image, tags = [], shape = "arch" }:
               <CalendarHeart className="h-5 w-5" aria-hidden />
               空きを見て予約する
             </a>
-            <PhoneLink className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-7 py-4 font-semibold text-ink transition hover:border-ink/40">
+            <PhoneLink location="hero" className="inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white px-7 py-4 font-semibold text-ink transition hover:border-ink/40">
               <Phone className="h-5 w-5" aria-hidden />
               電話で予約
             </PhoneLink>

@@ -1,56 +1,92 @@
-// Google広告のコンバージョントラッキング用の型定義
+/**
+ * 計測（GA4・Google広告）の送信をここに集める。
+ *
+ * - GA4（G-41H0T9MJSE）は GTM（GTM-M9KSPR38）の Google タグで読み込まれる。
+ * - Google広告（AW-16834960470）は app/components/site/Analytics.tsx の gtag で読み込まれる。
+ * どちらも同じ window.dataLayer を使うので、gtag('event', ...) は GA4 と広告の両方に届く。
+ *
+ * イベント名は GA4 の推奨イベントに合わせている。
+ *   begin_checkout : 日時を選んでお客様情報の入力に進んだ
+ *   generate_lead  : 予約が確定した（GA4 でキーイベントに設定する）
+ *   phone_call_click: 電話リンクをタップした（GA4 でキーイベントに設定する）
+ */
+
 declare global {
   interface Window {
+    dataLayer?: unknown[];
     gtag: (command: string, ...args: unknown[]) => void;
   }
 }
 
-/**
- * Google広告のコンバージョンを報告する関数（予約完了用）
- * @param url オプション: コンバージョン後にリダイレクトするURL
- * @returns false
- */
-export function gtag_report_conversion(url?: string): boolean {
-  const callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location.href = url;
-    }
-  };
-  
-  // ブラウザ環境でgtagが利用可能な場合のみ実行
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', 'conversion', {
-      'send_to': 'AW-16834960470/MfBxCL7Nn6caENa4xNs-',
-      'value': 1.0,
-      'currency': 'JPY',
-      'event_callback': callback
-    });
+const ADS_ID = "AW-16834960470";
+const ADS_LABEL_RESERVATION = "MfBxCL7Nn6caENa4xNs-";
+const ADS_LABEL_PHONE = "t1LuCKHRn6caENa4xNs-";
+
+function gtag(...args: unknown[]) {
+  if (typeof window === "undefined") return;
+  if (typeof window.gtag !== "function") {
+    // タグの読み込み前でも取りこぼさないよう、公式スニペットと同じ gtag を先に用意する
+    // （gtag.js は配列ではなく arguments オブジェクトを命令として読む）
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer!.push(arguments);
+    };
   }
-  
-  return false;
+  window.gtag(...(args as [string, ...unknown[]]));
 }
 
-/**
- * Google広告のコンバージョンを報告する関数（電話予約用）
- * @param url オプション: コンバージョン後にリダイレクトするURL
- * @returns false
- */
-export function gtag_report_phone_conversion(url?: string): boolean {
-  const callback = function () {
-    if (typeof(url) != 'undefined') {
-      window.location.href = url;
-    }
-  };
-  
-  // ブラウザ環境でgtagが利用可能な場合のみ実行
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', 'conversion', {
-      'send_to': 'AW-16834960470/t1LuCKHRn6caENa4xNs-',
-      'value': 1.0,
-      'currency': 'JPY',
-      'event_callback': callback
-    });
-  }
-  
-  return false;
+type Plan = { menu_id: string; name: string; price: number };
+
+const item = (plan: Plan, quantity = 1) => ({
+  item_id: plan.menu_id,
+  item_name: plan.name,
+  price: plan.price,
+  quantity,
+});
+
+/** 日時を選んで、お客様情報の入力に進んだとき */
+export function trackBeginBooking(plan: Plan, slot: { date: string; start_time: string }) {
+  gtag("event", "begin_checkout", {
+    currency: "JPY",
+    value: plan.price,
+    items: [item(plan)],
+    booking_date: slot.date,
+    booking_time: slot.start_time.slice(0, 5),
+  });
+}
+
+/** 予約が確定したとき（GA4 のキーイベント＋Google広告の予約コンバージョン） */
+export function trackReservationComplete(
+  plan: Plan,
+  r: { reservation_id?: string; date: string; time: string; number_of_people: number }
+) {
+  gtag("event", "generate_lead", {
+    currency: "JPY",
+    value: plan.price,
+    lead_source: "web_booking",
+    transaction_id: r.reservation_id,
+    items: [item(plan)],
+    plan_name: plan.name,
+    booking_date: r.date,
+    booking_time: r.time.slice(0, 5),
+    number_of_people: r.number_of_people,
+  });
+  gtag("event", "conversion", {
+    send_to: `${ADS_ID}/${ADS_LABEL_RESERVATION}`,
+    value: plan.price,
+    currency: "JPY",
+    // 同じ予約の二重計上を広告側で防ぐ
+    transaction_id: r.reservation_id,
+  });
+}
+
+/** 電話リンクをタップしたとき。location はどのボタンかを表す（hero / sticky など） */
+export function trackPhoneClick(location: string) {
+  gtag("event", "phone_call_click", { link_location: location });
+  gtag("event", "conversion", {
+    send_to: `${ADS_ID}/${ADS_LABEL_PHONE}`,
+    value: 1.0,
+    currency: "JPY",
+  });
 }

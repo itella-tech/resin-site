@@ -29,4 +29,6 @@ export type ReservationFormData = {
   date: string
   time: string
   menu_id: string
+  /** 予約確定後にサーバーが返す予約ID（計測の重複排除に使う） */
+  reservation_id?: string
 }

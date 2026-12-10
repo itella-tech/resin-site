@@ -63,7 +63,7 @@ export function Access() {
                 <div>
                   <dt className="sr-only">電話</dt>
                   <dd>
-                    <PhoneLink className="underline-offset-4 hover:underline">{storeInfo.tel}</PhoneLink>
+                    <PhoneLink location="access" className="underline-offset-4 hover:underline">{storeInfo.tel}</PhoneLink>
                   </dd>
                 </div>
               </div>

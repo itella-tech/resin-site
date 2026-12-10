@@ -4,7 +4,7 @@ import Image from "next/image";
 import { type LPContent } from "./content";
 import { storeInfo } from "./StoreInfo/data";
 import { AvailabilityBadge } from "./AvailabilityBadge";
-import { gtag_report_phone_conversion } from "@/lib/gtag";
+import { trackPhoneClick } from "@/lib/gtag";
 
 type HeroProps = {
   content: LPContent["hero"];
@@ -19,8 +19,7 @@ export function Hero({ content }: HeroProps) {
   };
 
   const handlePhoneClick = () => {
-    // 電話予約のコンバージョンを発火
-    gtag_report_phone_conversion();
+    trackPhoneClick("lp_hero");
   };
 
   return (

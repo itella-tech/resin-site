@@ -47,8 +47,9 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
       setIsSubmitting(true)
 
       // 顧客情報と予約を保存（サーバー側で空きを再確認）
+      let reservationId: string | undefined
       try {
-        await createReservation({
+        const created = await createReservation({
           slot_id: slot.slot_id,
           menu_id: menu.menu_id,
           date: slot.date,
@@ -58,6 +59,7 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
           number_of_people: data.number_of_people,
           notes: data.notes,
         })
+        reservationId = created.reservation_id
       } catch (error) {
         toast({
           title: "エラーが発生しました",
@@ -108,7 +110,7 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
         });
       }
 
-      onSuccess(emailData)
+      onSuccess({ ...emailData, reservation_id: reservationId })
     } catch {
       toast({
         title: "エラーが発生しました",

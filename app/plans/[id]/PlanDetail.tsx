@@ -92,7 +92,7 @@ export function PlanDetail({ product: p }: { product: Product }) {
                   <a href="#booking" className="flex-1 rounded-full bg-rose px-6 py-4 text-center font-semibold text-white shadow-lg shadow-rose/25 hover:bg-rose-deep">
                     空きを見て予約する
                   </a>
-                  <PhoneLink className="flex-1 rounded-full border border-ink/20 bg-white px-6 py-4 text-center font-semibold text-ink">
+                  <PhoneLink location="plan_detail" className="flex-1 rounded-full border border-ink/20 bg-white px-6 py-4 text-center font-semibold text-ink">
                     電話で予約（{storeInfo.tel}）
                   </PhoneLink>
                 </div>

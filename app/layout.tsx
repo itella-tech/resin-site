@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Shippori_Mincho, Zen_Kaku_Gothic_New } from "next/font/google";
-import { GoogleTagManager } from "@next/third-parties/google";
-import Script from "next/script";
 import "./globals.css";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Analytics } from "@/components/site/Analytics";
 import { localBusinessLd } from "@/components/site/structured-data";
 import { SITE_URL } from "@/data/site";
 
@@ -65,21 +64,7 @@ export default function RootLayout({
       <body className="font-sans">
         <JsonLd data={localBusinessLd()} />
         {children}
-        <GoogleTagManager gtmId="GTM-M9KSPR38" />
-        
-        {/* Google Ads gtag */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-16834960470"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-16834960470');
-          `}
-        </Script>
+        <Analytics />
       </body>
     </html>
   );

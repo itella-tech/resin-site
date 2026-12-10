@@ -17,7 +17,7 @@ export function BookingSection({ defaultMenuId }: { defaultMenuId?: string } = {
           <BookingContainer defaultMenuId={defaultMenuId} />
         </div>
         <p className="mt-6 text-center text-sm text-ink-soft">
-          お電話（<PhoneLink className="text-sea-deep underline underline-offset-4">{storeInfo.tel}</PhoneLink>）や
+          お電話（<PhoneLink location="booking_section" className="text-sea-deep underline underline-offset-4">{storeInfo.tel}</PhoneLink>）や
           <a href={storeInfo.instagram} target="_blank" rel="noopener noreferrer" className="text-sea-deep underline underline-offset-4">
             Instagram
           </a>

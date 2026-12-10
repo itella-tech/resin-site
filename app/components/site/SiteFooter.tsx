@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { storeInfo } from "@/data/site";
 import { products } from "@/lib/products";
+import { PhoneLink } from "./PhoneLink";
 
 export function SiteFooter() {
   return (
@@ -22,7 +23,7 @@ export function SiteFooter() {
           <br />
           営業時間 {storeInfo.hours}
           <br />
-          TEL <a href={`tel:${storeInfo.tel}`} className="underline-offset-4 hover:underline">{storeInfo.tel}</a>
+          TEL <PhoneLink location="footer" className="underline-offset-4 hover:underline">{storeInfo.tel}</PhoneLink>
           <br />
           Instagram{" "}
           <a href={storeInfo.instagram} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
