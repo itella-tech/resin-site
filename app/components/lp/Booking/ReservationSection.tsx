@@ -110,8 +110,12 @@ export function ReservationSection({ defaultMenuId }: { defaultMenuId?: string }
 
   // 選択中の日付を日付バーの見える位置へ
   useEffect(() => {
-    const el = stripRef.current?.querySelector<HTMLElement>(`[data-date="${date}"]`)
-    el?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })
+    // 日付バーだけを横にスクロールする（ページ自体は動かさない）
+    const strip = stripRef.current
+    const el = strip?.querySelector<HTMLElement>(`[data-date="${date}"]`)
+    if (strip && el) {
+      strip.scrollTo({ left: el.offsetLeft - strip.offsetLeft - (strip.clientWidth - el.clientWidth) / 2, behavior: "smooth" })
+    }
   }, [date, step])
 
   useEffect(() => {
