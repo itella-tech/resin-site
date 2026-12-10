@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { DailyTimeSlot, MenuItem, ReservationFormData } from "@/types/reservation"
-import { createClientSupabaseClient } from "@/lib/supabase"
+import { createReservation } from "@/lib/booking-api"
 import { useToast } from "@/hooks/use-toast"
 // import { sendConfirmationEmail } from "@/server/actions/email/send-confirmation"
 
@@ -30,7 +30,6 @@ interface ReservationFormProps {
 export function ReservationForm({ slot, menu, onSuccess, onCancel }: ReservationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast } = useToast()
-  const supabase = createClientSupabaseClient()
 
   const form = useForm<ReservationFormData>({
     resolver: zodResolver(formSchema),
@@ -47,39 +46,22 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
     try {
       setIsSubmitting(true)
 
-      // 顧客情報を保存
-      const { data: customer, error: customerError } = await supabase
-        .from("customers")
-        .insert({
+      // 顧客情報と予約を保存（サーバー側で空きを再確認）
+      try {
+        await createReservation({
+          slot_id: slot.slot_id,
+          menu_id: menu.menu_id,
+          date: slot.date,
           name: data.name,
           email: data.email,
           phone_number: data.phone_number,
+          number_of_people: data.number_of_people,
+          notes: data.notes,
         })
-        .select()
-        .single()
-
-      if (customerError) {
+      } catch (error) {
         toast({
           title: "エラーが発生しました",
-          description: "顧客情報の保存に失敗しました",
-          variant: "destructive",
-        })
-        return
-      }
-
-      // 予約データを保存
-      const { error: reservationError } = await supabase.from("reservations").insert({
-        slot_id: slot.slot_id,
-        menu_id: menu.menu_id,
-        customer_id: customer.customer_id,
-        reservation_date: slot.date,
-        number_of_people: data.number_of_people,
-      })
-
-      if (reservationError) {
-        toast({
-          title: "エラーが発生しました",
-          description: "予約の保存に失敗しました",
+          description: error instanceof Error ? error.message : "予約の保存に失敗しました",
           variant: "destructive",
         })
         return
@@ -103,7 +85,7 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
           body: JSON.stringify(emailData),
         });
         
-        const result = await response.json();
+        const result = (await response.json()) as { success?: boolean };
         
         if (!result.success) {
           toast({
@@ -147,8 +129,9 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
           </label>
           <Input
             id="name"
+            autoComplete="name"
             {...form.register("name")}
-            placeholder="山田 太郎"
+            placeholder="山田 花子"
           />
           {form.formState.errors.name && (
             <p className="text-sm text-destructive mt-1">
@@ -164,6 +147,8 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
           <Input
             id="email"
             type="email"
+            autoComplete="email"
+            inputMode="email"
             {...form.register("email")}
             placeholder="example@example.com"
           />
@@ -180,6 +165,9 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
           </label>
           <Input
             id="phone_number"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
             {...form.register("phone_number")}
             placeholder="090-1234-5678"
           />
@@ -191,16 +179,28 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
         </div>
 
         <div>
-          <label htmlFor="number_of_people" className="block text-sm font-medium mb-1">
+          <label className="block text-sm font-medium mb-1">
             人数 <span className="text-destructive">*</span>
           </label>
-          <Input
-            id="number_of_people"
-            type="number"
-            min={1}
-            max={slot.available_capacity}
-            {...form.register("number_of_people")}
-          />
+          <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="人数">
+            {Array.from({ length: Math.max(1, slot.capacity) }, (_, i) => i + 1).map((n) => {
+              const active = Number(form.watch("number_of_people")) === n
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => form.setValue("number_of_people", n, { shouldValidate: true })}
+                  className={`rounded-xl border-2 py-2.5 text-sm font-semibold transition ${
+                    active ? "border-sea bg-sea text-white" : "border-sand/70 bg-white text-ink hover:border-sea/50"
+                  }`}
+                >
+                  {n}名
+                </button>
+              )
+            })}
+          </div>
           {form.formState.errors.number_of_people && (
             <p className="text-sm text-destructive mt-1">
               {form.formState.errors.number_of_people.message}
@@ -225,14 +225,19 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
         </div>
       </div>
 
-      <div className="flex justify-end space-x-4">
-        <Button type="button" variant="outline" onClick={onCancel}>
-          キャンセル
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <Button type="button" variant="ghost" onClick={onCancel} className="sm:w-auto">
+          戻る
         </Button>
-        <Button type="submit" disabled={isSubmitting}>
-          予約を確定する
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          className="h-12 rounded-full bg-rose text-base font-semibold text-white hover:bg-rose-deep sm:px-10"
+        >
+          {isSubmitting ? "送信中…" : "この内容で予約を確定する"}
         </Button>
       </div>
+      <p className="text-center text-xs text-muted-foreground">お支払いは体験後、クレジットカードでお願いします</p>
     </form>
   )
 }

@@ -29,3 +29,11 @@ dist-ssr
 # Windows Zone.Identifier files
 *:Zone.Identifier
 .next
+
+# Cloudflare local state
+.wrangler
+.dev.vars
+.cloudflare.env
+
+# TypeScript incremental build
+tsconfig.tsbuildinfo

@@ -9,6 +9,7 @@ interface PlanCardProps {
   imageAlt: string
   features: string
   recommendations: string[]
+  specs?: string[]
 }
 
 export function PlanCard({
@@ -18,6 +19,7 @@ export function PlanCard({
   imageAlt,
   features,
   recommendations,
+  specs = [],
 }: PlanCardProps) {
   const scrollToBooking = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -38,7 +40,7 @@ export function PlanCard({
     >
       <h3 className="text-2xl font-bold mb-6 text-ocean-dark flex items-center justify-between">
         <span>{title}</span>
-        <span className="text-lg font-normal text-gray-600">{price}</span>
+        <span className="text-lg font-normal text-gray-600">{price}<span className="text-sm"> / 1作品</span></span>
       </h3>
       <div className="space-y-4">
         <div className="relative h-64 mb-6 rounded-lg overflow-hidden">
@@ -49,6 +51,15 @@ export function PlanCard({
             className="object-cover"
           />
         </div>
+        {specs.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {specs.map((spec) => (
+              <li key={spec} className="rounded-full bg-ocean-dark/10 px-3 py-1 text-sm font-semibold text-ocean-dark">
+                {spec}
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="space-y-6">
           <div className="bg-ocean-light/10 p-6 rounded-xl">
             <h4 className="text-lg font-bold text-ocean-dark mb-3">特徴</h4>

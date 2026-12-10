@@ -1,41 +1,57 @@
-import { Metadata } from "next"
+import type { Metadata } from "next";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { Hero } from "@/components/site/Hero";
+import { Overview } from "@/components/site/Overview";
+import { Plans } from "@/components/site/Plans";
+import { Reasons } from "@/components/site/Reasons";
+import { Gallery } from "@/components/site/Gallery";
+import { Flow } from "@/components/site/Flow";
+import { Voices } from "@/components/site/Voices";
+import { BookingSection } from "@/components/site/BookingSection";
+import { Faq } from "@/components/site/Faq";
+import { Access } from "@/components/site/Access";
+import { StickyCTA } from "@/components/site/StickyCTA";
 
+/** 広告用LP。内容はトップとほぼ同じなので正規URLはトップに寄せる */
 export const metadata: Metadata = {
-  title: "石垣島の思い出づくり体験 - レジンアートで作る特別な思い出 | れじこら工房",
-  description: "石垣島で海の思い出を形に - 美しい海をイメージしたレジンアート体験",
-  openGraph: {
-    title: "石垣島の思い出づくり体験 - レジンアートで作る特別な思い出 | れじこら工房",
-    description: "石垣島で海の思い出を形に - 美しい海をイメージしたレジンアート体験",
-  },
-}
+  title: "石垣島の思い出づくりに｜海を閉じ込めるレジンアート体験",
+  description:
+    "石垣島の海の思い出を、本物の砂とレジンで一枚のアートに。1組貸切・約1時間30分〜2時間・5歳からOK。カップル・家族旅行に人気の体験です。",
+  alternates: { canonical: "/" },
+};
 
-import { Hero } from "@/components/lp/Hero"
-import { normalContent } from "@/components/lp/content"
-import { ExperienceHighlights } from "@/components/lp/ExperienceHighlights"
-import { ExperiencePlans } from "@/components/lp/ExperiencePlans"
-import { TourSchedule } from "@/components/TourSchedule"
-import { BookingContainer } from "@/components/lp/Booking/BookingContainer"
-import { FAQ } from "@/components/lp/FAQ"
-import { Reviews } from "@/components/Reviews"
-import { StoreInfo } from "@/components/lp/StoreInfo"
-import { Footer } from "@/components/Footer"
-import { ScrollCTA } from "@/components/lp/ScrollCTA"
-
-export default function ResinArtExperience() {
+export default function NormalLP() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <main className="flex-grow">
-        <Hero content={normalContent.hero} />
-        <ExperienceHighlights />
-        <ExperiencePlans />
-        <TourSchedule />
-        <BookingContainer />
-        <FAQ />
-        <Reviews />
-        <StoreInfo />
-        <ScrollCTA />
+    <>
+      <SiteHeader base="" />
+      <main>
+        <Hero
+          eyebrow="Make a memory of Ishigaki"
+          title={
+            <>
+              旅の海を、
+              <br />
+              持ち帰ろう。
+            </>
+          }
+          lead="エメラルドの浅瀬、白い波、さらさらの砂浜。石垣島で見た海を、本物の砂とレジンで一枚のアートに。カップルにも家族旅行にも人気の体験です。"
+          image={{ src: "/img/lp-hero2.webp", alt: "完成したフォトレジンアートを見せる体験者たち" }}
+          shape="wide"
+          tags={["約1時間30分〜2時間", "1組貸切・4名まで", "5歳からOK", "当日予約OK"]}
+        />
+        <Overview />
+        <Plans />
+        <Reasons />
+        <Gallery />
+        <Flow />
+        <Voices />
+        <BookingSection />
+        <Faq />
+        <Access />
       </main>
-      <Footer />
-    </div>
-  )
+      <SiteFooter />
+      <StickyCTA />
+    </>
+  );
 }

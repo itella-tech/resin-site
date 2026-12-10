@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { ReservationFormData } from '@/types/reservation';
 import ReservationConfirmationEmail from '@/server/components/emails/reservation-confirmation';
-import { storeInfo } from '@/components/lp/StoreInfo/data';
+import { storeInfo } from '@/data/site';
 
 // Cloudflare Pagesではエッジランタイムが必要
 export const runtime = 'edge';

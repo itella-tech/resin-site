@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "特定商取引法に基づく表記 | れじこら工房",
+  title: "特定商取引法に基づく表記",
+  alternates: { canonical: "/tokushoho" },
   description: "れじこら工房の特定商取引法に基づく表記です。",
 };
 
 export default function TokushohoPage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-center py-4">
-            <h1 className="text-2xl font-bold">
-              <Link href="/" className="text-gray-900">
-                れじこら工房
-              </Link>
-            </h1>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-shell">
+      <SiteHeader />
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-12">
@@ -101,14 +92,7 @@ export default function TokushohoPage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-100 py-8 mt-auto">
-        <div className="container mx-auto px-4">
-          <div className="text-center text-gray-600">
-            <p>© 2024 れじこら工房. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

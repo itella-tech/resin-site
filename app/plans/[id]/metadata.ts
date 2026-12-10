@@ -2,23 +2,19 @@ import { products } from "@/lib/products";
 import { Metadata } from "next";
 
 export async function generateStaticParams() {
-  return products.map((product) => ({
-    id: String(product.id),
-  }));
+  return products.map((product) => ({ id: String(product.id) }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const product = products.find((p) => String(p.id) === id);
+  const p = products.find((x) => String(x.id) === id);
+  if (!p) return { title: "プランが見つかりません", robots: { index: false } };
 
-  if (!product) {
-    return {
-      title: '商品が見つかりません | れじこら工房',
-    };
-  }
-
+  const description = `${p.summary} 料金${p.price.toLocaleString()}円（1作品・税込）、所要時間${p.durationLabel}、各枠1組貸切・4名まで、${p.age}。石垣島・平得のれじこら工房。`;
   return {
-    title: `${product.title} | れじこら工房`,
-    description: product.description.split('\n')[0],
+    title: p.title,
+    description,
+    alternates: { canonical: `/plans/${p.id}` },
+    openGraph: { url: `/plans/${p.id}`, title: p.title, description, images: [{ url: p.images[0] }] },
   };
 }

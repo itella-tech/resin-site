@@ -21,7 +21,6 @@
     "@radix-ui/react-slot": "^1.1.2",
     "@radix-ui/react-toast": "^1.2.6",
     "@react-email/components": "^0.0.33",
-    "@supabase/supabase-js": "^2.48.1",
     "@tailwindcss/typography": "^0.5.16",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -40,6 +39,7 @@
   },
   "devDependencies": {
     "@cloudflare/next-on-pages": "^1.13.8",
+    "@cloudflare/workers-types": "^4.20260702.1",
     "@eslint/eslintrc": "^3",
     "@types/node": "^20",
     "@types/react": "^18.2.0",

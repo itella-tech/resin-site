@@ -3,7 +3,15 @@ compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
 # Pages設定
-pages_build_output_dir = ".next"
+pages_build_output_dir = ".vercel/output/static"
+
+# 予約データベース（Cloudflare D1）
+# 本番用（resi-cola の Cloudflare アカウント、APAC）
+[[d1_databases]]
+binding = "DB"
+database_name = "resi-cola-db"
+database_id = "1d2c8d2f-9f03-43c4-b74c-57ea95a5a8fd"
+migrations_dir = "migrations"
 
 # 環境変数の設定
 # 注意: 実際の値はCloudflareダッシュボードで設定する必要があります

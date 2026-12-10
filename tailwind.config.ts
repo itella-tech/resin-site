@@ -17,7 +17,18 @@ export default {
   		}
   	},
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+  			serif: ['var(--font-serif)', 'serif'],
+  			en: ['var(--font-en)', 'serif']
+  		},
   		colors: {
+  			ink: { DEFAULT: '#26434C', soft: '#5B7179' },
+  			sea: { DEFAULT: '#3A8A92', deep: '#2A6B72', pale: '#E3F1EF' },
+  			shell: '#FFFCF8',
+  			linen: '#F6EFE6',
+  			blush: '#F7E3DC',
+  			rose: { DEFAULT: '#D9826F', deep: '#C46C59' },
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
@@ -35,8 +46,8 @@ export default {
   			},
   			sand: {
   				light: '#FFF5E6',
-  				DEFAULT: '#F7E8D0',
-  				dark: '#E6D0AE'
+  				DEFAULT: '#E9DCC8',
+  				dark: '#D8C5A8'
   			},
   			primary: {
   				DEFAULT: 'hsl(var(--primary))',

@@ -10,7 +10,7 @@ import {
   Text,
 } from "@react-email/components";
 import { ReservationFormData } from "@/types/reservation";
-import { storeInfo } from "@/components/lp/StoreInfo/data";
+import { storeInfo } from "@/data/site";
 
 interface ReservationConfirmationEmailProps {
   reservation: ReservationFormData;

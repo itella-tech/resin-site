@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import { setupDevPlatform } from "@cloudflare/next-on-pages/next-dev";
+
+// next dev でも wrangler.toml の D1（ローカル）を使えるようにする
+if (process.env.NODE_ENV === "development") {
+  setupDevPlatform();
+}
 
 const nextConfig: NextConfig = {
   images: {
@@ -37,7 +43,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "frame-ancestors 'self' https://*.pages.dev https://localhost:* http://localhost:*"
+            value: "frame-ancestors 'self' https://ojiiresin.com https://*.ojiiresin.com https://resi-cola.pages.dev https://localhost:* http://localhost:*"
           }
         ]
       }

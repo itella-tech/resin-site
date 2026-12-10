@@ -7,7 +7,7 @@ import { ja } from "date-fns/locale"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ReservationForm } from "@/components/reservation-form"
 import { DailyTimeSlot, MenuItem } from "@/types/reservation"
-import { createClientSupabaseClient } from "@/lib/supabase"
+import { fetchAvailability, fetchMenuItem } from "@/lib/booking-api"
 import { useToast } from "@/hooks/use-toast"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -28,7 +28,6 @@ function BookingContent() {
   const searchParams = useSearchParams()
   const router = useRouter()
   const { toast } = useToast()
-  const supabase = createClientSupabaseClient()
 
   const [menu, setMenu] = useState<MenuItem | null>(null)
   const [slot, setSlot] = useState<DailyTimeSlot | null>(null)
@@ -46,67 +45,16 @@ function BookingContent() {
           throw new Error("必要なパラメータが不足しています")
         }
 
-        // メニュー情報を取得
-        const { data: menuData, error: menuError } = await supabase
-          .from("menu_items")
-          .select("*")
-          .eq("menu_id", menuId)
-          .single()
+        const [menuData, slots] = await Promise.all([fetchMenuItem(menuId), fetchAvailability(date)])
+        const slotData = slots.find((s) => s.slot_id === slotId)
+        if (!slotData) throw new Error("予約枠の取得に失敗しました")
 
-        if (menuError) throw new Error("メニューの取得に失敗しました")
-
-        // 時間枠情報を取得
-        const { data: slotData, error: slotError } = await supabase
-          .from("time_slots")
-          .select("*")
-          .eq("slot_id", slotId)
-          .single()
-
-        if (slotError) throw new Error("予約枠の取得に失敗しました")
-
-        // 予約状況を確認
-        const { data: reservations, error: reservationsError } = await supabase
-          .from("reservations")
-          .select("number_of_people")
-          .eq("slot_id", slotId)
-          .eq("reservation_date", date)
-
-        if (reservationsError) throw new Error("予約情報の取得に失敗しました")
-
-        // 売止情報を確認
-        const { data: soldOut, error: soldOutError } = await supabase
-          .from("sold_out_settings")
-          .select("*")
-          .eq("slot_id", slotId)
-          .eq("date", date)
-          .single()
-
-        if (soldOutError && soldOutError.code !== "PGRST116") {
-          throw new Error("売止情報の取得に失敗しました")
-        }
-
-        const typedReservations = (reservations || []) as { number_of_people: number }[]
-        const typedSlotData = slotData as { slot_id: string; capacity: number; start_time: string; end_time: string }
-        const totalReserved = typedReservations.reduce((sum, r) => sum + r.number_of_people, 0)
-        const availableCapacity = typedSlotData.capacity - totalReserved
-        const isSoldOut = soldOut !== null
-
-        if (isSoldOut || availableCapacity <= 0) {
+        if (slotData.is_sold_out || slotData.available_capacity <= 0) {
           throw new Error("この予約枠は既に予約できません")
         }
 
-        setMenu(menuData as MenuItem)
-        if (slotData) {
-          setSlot({
-            slot_id: typedSlotData.slot_id,
-            capacity: typedSlotData.capacity,
-            start_time: typedSlotData.start_time,
-            end_time: typedSlotData.end_time,
-            date,
-            available_capacity: availableCapacity,
-            is_sold_out: isSoldOut,
-          })
-        }
+        setMenu(menuData)
+        setSlot(slotData)
       } catch (error) {
         const message = error instanceof Error ? error.message : "予約情報の取得に失敗しました"
         toast({
@@ -121,7 +69,7 @@ function BookingContent() {
     }
 
     fetchData()
-  }, [searchParams, toast, router, supabase])
+  }, [searchParams, toast, router])
 
   const handleReservationSuccess = () => {
     router.push("/lp#booking")
@@ -184,7 +132,7 @@ function BookingContent() {
                 })}
               </p>
               <p className="text-sm text-muted-foreground">
-                残り{slot.available_capacity}名まで予約可能
+                貸切・{slot.available_capacity}名までご参加いただけます
               </p>
             </div>
           </div>

@@ -1,120 +1,202 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Footer } from "@/components/Footer";
-import { type Product } from "@/lib/products";
-import { ReservationButtons } from "./ReservationButtons";
+import { Clock, Users, Baby, CalendarClock } from "lucide-react";
+import { type Product, products } from "@/lib/products";
+import { getReportsForPlan } from "@/data/reports";
+import { faqItems, slotTimes, storeInfo } from "@/data/site";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbLd, faqLd, planLd } from "@/components/site/structured-data";
+import { Flow } from "@/components/site/Flow";
+import { Voices } from "@/components/site/Voices";
+import { BookingSection } from "@/components/site/BookingSection";
+import { Access } from "@/components/site/Access";
+import { StickyCTA } from "@/components/site/StickyCTA";
+import { PhoneLink } from "@/components/site/PhoneLink";
 
-interface Props {
-  product: Product;
-}
+const planFaqIds = ["duration", "slots", "kids", "pickup", "payment", "photo"] as const;
 
-export function PlanDetail({ product }: Props) {
+export function PlanDetail({ product: p }: { product: Product }) {
+  const other = products.find((x) => x.id !== p.id)!;
+  const reports = getReportsForPlan(p.id);
+  const faqs = faqItems.filter(
+    (f) => (planFaqIds as readonly string[]).includes(f.id) && (p.id === 2 || f.id !== "photo"),
+  );
+  const specs = [
+    { icon: Clock, label: "所要時間", value: p.durationLabel },
+    { icon: CalendarClock, label: "開始時刻", value: slotTimes.join("／") },
+    { icon: Users, label: "定員", value: "1組貸切・4名まで" },
+    { icon: Baby, label: "対象年齢", value: p.age },
+  ];
+
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between py-4">
-            <Link href="/" className="text-gray-600 hover:text-gray-900">
-              ← 戻る
-            </Link>
-            <h1 className="text-2xl font-bold">
-              <Link href="/" className="text-gray-900">
-                れじこら工房
-              </Link>
-            </h1>
-            <div className="w-16"></div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto">
-          {/* Title Section */}
-          <h1 className="text-3xl font-bold mb-6">{product.title}</h1>
-
-          {/* Images Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            {product.images.map((image: string, index: number) => (
-              <div key={index} className="relative aspect-square">
-                <Image
-                  src={image}
-                  alt={`${product.title} - ${index + 1}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover rounded-lg"
-                />
+    <>
+      <JsonLd data={planLd(p)} />
+      <JsonLd data={faqLd(faqs)} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "れじこら工房", path: "/" },
+          { name: "体験プラン", path: "/plans" },
+          { name: p.name, path: `/plans/${p.id}` },
+        ])}
+      />
+      <SiteHeader base="/" hasBooking />
+      <main>
+        <section className="bg-linen">
+          <div className="mx-auto max-w-6xl px-5 pb-14 pt-6 md:pb-20">
+            <nav aria-label="パンくず" className="text-sm text-ink-soft">
+              <Link href="/" className="hover:text-ink">トップ</Link>
+              <span className="mx-2">/</span>
+              <Link href="/plans" className="hover:text-ink">体験プラン</Link>
+              <span className="mx-2">/</span>
+              <span className="text-ink">{p.name}</span>
+            </nav>
+            <div className="mt-6 grid gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12">
+              <div className="grid grid-cols-2 gap-3">
+                {p.images.map((src, i) => (
+                  <div
+                    key={src}
+                    className={`relative overflow-hidden rounded-3xl ${
+                      i === 0 ? "col-span-2 aspect-[3/2]" : p.images.length % 2 === 0 && i === p.images.length - 1 ? "col-span-2 aspect-[2/1]" : "aspect-[4/3]"
+                    }`}
+                  >
+                    <Image src={src} alt={`${p.name}の作品例 ${i + 1}`} fill priority={i === 0} sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-
-          {/* Price Section */}
-          <div className="bg-ocean-light/10 p-6 rounded-lg mb-8">
-            <p className="text-3xl font-bold text-ocean-dark text-center">
-              ¥{product.price.toLocaleString()}（税込）
-            </p>
-          </div>
-
-          {/* Description */}
-          <div className="prose max-w-none mb-12">
-            <div className="whitespace-pre-line text-gray-700">
-              {product.description}
+              <div>
+                <p className="font-en text-lg italic text-rose">{p.en}</p>
+                <h1 className="mt-1 font-serif text-3xl font-semibold leading-snug text-ink md:text-[2.4rem]">
+                  {p.name}体験
+                </h1>
+                <p className="mt-2 text-lg text-sea-deep">{p.catch}</p>
+                <p className="mt-5 leading-loose text-ink">{p.summary}</p>
+                <p className="mt-6 flex items-baseline gap-1 font-serif text-ink">
+                  <span className="text-4xl font-semibold">{p.price.toLocaleString()}</span>
+                  <span>円</span>
+                  <span className="ml-1 text-sm text-ink-soft">／1作品・税込（体験後にカード払い）</span>
+                </p>
+                <dl className="mt-6 grid grid-cols-2 gap-3">
+                  {specs.map((s) => (
+                    <div key={s.label} className="rounded-2xl bg-white p-4">
+                      <dt className="flex items-center gap-1 text-xs font-bold text-sea-deep">
+                        <s.icon className="h-4 w-4" aria-hidden />
+                        {s.label}
+                      </dt>
+                      <dd className="mt-1 text-ink">{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <a href="#booking" className="flex-1 rounded-full bg-rose px-6 py-4 text-center font-semibold text-white shadow-lg shadow-rose/25 hover:bg-rose-deep">
+                    空きを見て予約する
+                  </a>
+                  <PhoneLink className="flex-1 rounded-full border border-ink/20 bg-white px-6 py-4 text-center font-semibold text-ink">
+                    電話で予約（{storeInfo.tel}）
+                  </PhoneLink>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          {/* Highlights */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold mb-6 text-center">ハイライト</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {product.highlights.map((highlight: string, index: number) => (
-                <div
-                  key={index}
-                  className="bg-ocean-light/10 p-4 rounded-lg"
-                >
-                  <span className="inline-block bg-ocean text-white px-2 py-1 rounded-full text-sm mb-2">
-                    POINT {index + 1}
-                  </span>
-                  <p className="text-gray-700">{highlight}</p>
-                </div>
+        <section className="bg-shell py-16 md:py-20">
+          <div className="mx-auto grid max-w-5xl gap-12 px-5 md:grid-cols-2">
+            <div>
+              <h2 className="font-serif text-2xl font-semibold text-ink">どんな体験？</h2>
+              {p.description.map((d) => (
+                <p key={d} className="mt-4 leading-loose text-ink-soft">{d}</p>
+              ))}
+              <h3 className="mt-8 font-serif text-xl font-semibold text-ink">こんな方におすすめ</h3>
+              <ul className="mt-3 space-y-2 text-ink">
+                {p.recommend.map((r) => (
+                  <li key={r} className="flex gap-2"><span className="text-rose" aria-hidden>♡</span>{r}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-[2rem] bg-linen p-7">
+              <h2 className="font-serif text-2xl font-semibold text-ink">制作の流れ</h2>
+              <ol className="mt-5 space-y-3">
+                {p.steps.map((s, i) => (
+                  <li key={s} className="flex items-center gap-3 text-ink">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sea font-en italic text-white">{i + 1}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+              <h3 className="mt-8 font-serif text-lg font-semibold text-ink">ご案内</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-soft">
+                {p.notes.map((n) => <li key={n}>{n}</li>)}
+                <li>レジンを乾かすため、作品は翌日以降のお渡し（配送可・送料別途）</li>
+                <li>会場：{storeInfo.address.full}（{storeInfo.address.access}）</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-shell pb-16 md:pb-20">
+          <div className="mx-auto max-w-3xl px-5">
+            <h2 className="mb-6 text-center font-serif text-2xl font-semibold text-ink">{p.name}のよくある質問</h2>
+            <div className="space-y-3">
+              {faqs.map((f) => (
+                <details key={f.id} className="group rounded-2xl border border-sand/70 bg-white px-5 md:px-7" open>
+                  <summary className="cursor-pointer list-none py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                    <span className="mr-2 font-en text-xl italic text-rose">Q.</span>
+                    {f.question}
+                  </summary>
+                  <p className="pb-5 leading-loose text-ink-soft">{f.answer}</p>
+                </details>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Plan Information */}
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold mb-6 text-center">プラン情報</h2>
-            <div className="space-y-4">
-              <div className="flex border-b border-gray-200 py-4">
-                <div className="w-32 font-semibold">開催場所</div>
-                <div className="flex-1">{product.planInfo.location}</div>
-              </div>
-              <div className="flex border-b border-gray-200 py-4">
-                <div className="w-32 font-semibold">参加人数</div>
-                <div className="flex-1">{product.planInfo.capacity}</div>
-              </div>
-              <div className="flex border-b border-gray-200 py-4">
-                <div className="w-32 font-semibold">所要時間</div>
-                <div className="flex-1">{product.planInfo.duration}</div>
-              </div>
-              <div className="flex border-b border-gray-200 py-4">
-                <div className="w-32 font-semibold">その他情報</div>
-                <div className="flex-1">
-                  <ul className="list-disc list-inside space-y-2">
-                    {product.planInfo.notes.map((note: string, index: number) => (
-                      <li key={index}>{note}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+        {reports.length > 0 && (
+          <section className="bg-linen py-14">
+            <div className="mx-auto max-w-3xl px-5">
+              <h2 className="mb-6 text-center font-serif text-2xl font-semibold text-ink">このプランの体験レポート</h2>
+              <ul className="space-y-3">
+                {reports.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/reports/${r.slug}`} className="flex items-center gap-4 rounded-2xl bg-white p-3 hover:shadow-sm">
+                      <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl">
+                        <Image src={r.hero.src} alt={r.hero.alt} fill sizes="96px" className="object-cover" />
+                      </div>
+                      <span className="font-semibold text-ink">{r.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
+        )}
 
-          <ReservationButtons />
-        </div>
+        <Flow />
+        <Voices />
+        <BookingSection defaultMenuId={p.menuId} />
+
+        <section className="bg-linen py-14">
+          <div className="mx-auto max-w-3xl px-5">
+            <p className="text-center font-en italic text-rose">Another plan</p>
+            <Link href={`/plans/${other.id}`} className="mt-3 flex items-center gap-5 rounded-[2rem] bg-white p-4 hover:shadow-md">
+              <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-2xl">
+                <Image src={other.images[0]} alt={`${other.name}の作品例`} fill sizes="128px" className="object-cover" />
+              </div>
+              <div>
+                <p className="font-serif text-xl font-semibold text-ink">{other.name}</p>
+                <p className="text-sm text-ink-soft">
+                  {other.price.toLocaleString()}円・{other.durationLabel}｜{other.catch}
+                </p>
+              </div>
+            </Link>
+          </div>
+        </section>
+
+        <Access />
       </main>
-
-      <Footer />
-    </div>
+      <SiteFooter />
+      <StickyCTA />
+    </>
   );
 }
