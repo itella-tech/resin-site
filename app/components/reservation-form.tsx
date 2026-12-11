@@ -239,7 +239,7 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
           {isSubmitting ? "送信中…" : "この内容で予約を確定する"}
         </Button>
       </div>
-      <p className="text-center text-xs text-muted-foreground">お支払いは体験後、クレジットカードでお願いします</p>
+      <p className="text-center text-xs text-muted-foreground">お支払いは体験後、現金またはクレジットカードでお願いします</p>
     </form>
   )
 }

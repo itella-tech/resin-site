@@ -51,12 +51,12 @@ export default function TokushohoPage() {
             
             <div className="border-b pb-4">
               <h2 className="text-xl font-semibold mb-2">支払方法</h2>
-              <p className="text-gray-700">クレジットカード決済（体験終了後、即時決済によりお支払いいただきます）</p>
+              <p className="text-gray-700">現金またはクレジットカード（体験終了後にお支払いいただきます）</p>
             </div>
             
             <div className="border-b pb-4">
               <h2 className="text-xl font-semibold mb-2">代金のお支払い時期</h2>
-              <p className="text-gray-700">体験教室終了後、即時決済が行われます。</p>
+              <p className="text-gray-700">体験教室終了後にお支払いいただきます。</p>
             </div>
             
             <div className="border-b pb-4">

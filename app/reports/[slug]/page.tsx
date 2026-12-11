@@ -215,7 +215,7 @@ export default async function ReportPage({ params }: Props) {
           <section aria-labelledby="gallery" className="mt-14 bg-[#26434C] py-12 text-white">
             <div className="mx-auto max-w-5xl px-5">
               <h2 id="gallery" className={`${serif.className} mb-6 text-2xl font-bold`}>
-                写真が作品になるまで
+                {report.galleryTitle ?? "写真が作品になるまで"}
               </h2>
               <div className="grid gap-6 md:grid-cols-3 [&_figcaption]:text-white/80">
                 {report.gallery.map((img, i) => (

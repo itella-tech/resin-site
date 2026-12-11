@@ -46,7 +46,7 @@ export const facts: { label: string; value: string }[] = [
   { label: "定員", value: "各枠1組貸切・4名まで（体験しないお連れ様の見学も可）" },
   { label: "対象年齢", value: "5歳以上（小さなお子様はシンプルレジンアートがおすすめ）" },
   { label: "予約", value: "Web・電話・Instagram。空きがあれば当日予約もOK" },
-  { label: "支払い", value: "体験終了後にクレジットカードでお支払い" },
+  { label: "支払い", value: "体験終了後に現金またはクレジットカードでお支払い" },
   { label: "作品の受け取り", value: "レジンの乾燥後、翌日以降にお渡し（配送も可・送料別途）" },
   { label: "場所", value: `${storeInfo.address.full}（${storeInfo.address.access}）` },
 ];
@@ -174,7 +174,7 @@ export const faqItems = [
   {
     id: "payment",
     question: "支払い方法は？",
-    answer: "体験終了後に、クレジットカードでお支払いいただきます。",
+    answer: "体験終了後に、現金またはクレジットカードでお支払いいただけます。",
   },
   {
     id: "companion",
