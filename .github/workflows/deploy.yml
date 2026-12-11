@@ -1,0 +1,39 @@
+# main にマージ（push）されたら Cloudflare Pages の本番へデプロイする
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 連続でマージしたときは、古いデプロイを待たずに最新だけを出す
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # RESEND_* / ADMIN_* は実行時に Cloudflare 側の設定から読むので、ビルドには不要
+      - name: Build
+        run: npm run pages:build
+
+      - name: Deploy
+        run: npx wrangler pages deploy .vercel/output/static --project-name=resi-cola --branch=main --commit-hash=${{ github.sha }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 620a372801b94cea51804b1ea3c00cd6
