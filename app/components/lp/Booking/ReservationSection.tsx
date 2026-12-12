@@ -6,7 +6,6 @@ import { ReservationForm } from "@/components/reservation-form"
 import { DailyTimeSlot, MenuItem, ReservationFormData } from "@/types/reservation"
 import { fetchAvailability, fetchMenuItems } from "@/lib/booking-api"
 import { useToast } from "@/hooks/use-toast"
-import { trackBeginBooking, trackReservationComplete } from "@/lib/gtag"
 import { products } from "@/lib/products"
 import { Check, ChevronLeft, ChevronRight, Loader2 } from "lucide-react"
 
@@ -136,7 +135,6 @@ export function ReservationSection({ defaultMenuId }: { defaultMenuId?: string }
     }
     setSlot(s)
     setStep("form")
-    trackBeginBooking(menu, s)
     keepPanelInView()
   }
 
@@ -238,7 +236,6 @@ export function ReservationSection({ defaultMenuId }: { defaultMenuId?: string }
           onSuccess={(data) => {
             setReservation(data)
             setStep("complete")
-            trackReservationComplete(menu, data)
             keepPanelInView()
           }}
           onCancel={backToSelect}

@@ -2,8 +2,8 @@
  * 計測（GA4・Google広告）の送信をここに集める。
  *
  * - GA4（G-41H0T9MJSE）は GTM（GTM-M9KSPR38）の Google タグで読み込まれる。
- * - Google広告（AW-16834960470）は app/components/site/Analytics.tsx の gtag で読み込まれる。
- * どちらも同じ window.dataLayer を使うので、gtag('event', ...) は GA4 と広告の両方に届く。
+ * - Google広告（AW-16834960470）も同じ GTM コンテナで読み込まれる。
+ * 既定の送信先に依存せず、イベントごとに send_to を指定する。
  *
  * イベント名は GA4 の推奨イベントに合わせている。
  *   begin_checkout : 日時を選んでお客様情報の入力に進んだ
@@ -18,9 +18,19 @@ declare global {
   }
 }
 
+const GA4_ID = "G-41H0T9MJSE";
 const ADS_ID = "AW-16834960470";
 const ADS_LABEL_RESERVATION = "MfBxCL7Nn6caENa4xNs-";
 const ADS_LABEL_PHONE = "t1LuCKHRn6caENa4xNs-";
+
+function sendEvent(name: string, params: Record<string, unknown>) {
+  try {
+    gtag("event", name, params);
+  } catch {
+    // 計測タグの例外で予約処理や確認メールを止めない。
+    console.warn("計測イベントを送信できませんでした", name);
+  }
+}
 
 function gtag(...args: unknown[]) {
   if (typeof window === "undefined") return;
@@ -47,7 +57,8 @@ const item = (plan: Plan, quantity = 1) => ({
 
 /** 日時を選んで、お客様情報の入力に進んだとき */
 export function trackBeginBooking(plan: Plan, slot: { date: string; start_time: string }) {
-  gtag("event", "begin_checkout", {
+  sendEvent("begin_checkout", {
+    send_to: GA4_ID,
     currency: "JPY",
     value: plan.price,
     items: [item(plan)],
@@ -61,7 +72,8 @@ export function trackReservationComplete(
   plan: Plan,
   r: { reservation_id?: string; date: string; time: string; number_of_people: number }
 ) {
-  gtag("event", "generate_lead", {
+  sendEvent("generate_lead", {
+    send_to: GA4_ID,
     currency: "JPY",
     value: plan.price,
     lead_source: "web_booking",
@@ -72,7 +84,7 @@ export function trackReservationComplete(
     booking_time: r.time.slice(0, 5),
     number_of_people: r.number_of_people,
   });
-  gtag("event", "conversion", {
+  sendEvent("conversion", {
     send_to: `${ADS_ID}/${ADS_LABEL_RESERVATION}`,
     value: plan.price,
     currency: "JPY",
@@ -83,8 +95,8 @@ export function trackReservationComplete(
 
 /** 電話リンクをタップしたとき。location はどのボタンかを表す（hero / sticky など） */
 export function trackPhoneClick(location: string) {
-  gtag("event", "phone_call_click", { link_location: location });
-  gtag("event", "conversion", {
+  sendEvent("phone_call_click", { send_to: GA4_ID, link_location: location });
+  sendEvent("conversion", {
     send_to: `${ADS_ID}/${ADS_LABEL_PHONE}`,
     value: 1.0,
     currency: "JPY",

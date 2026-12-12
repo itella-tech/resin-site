@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { DailyTimeSlot, MenuItem, ReservationFormData } from "@/types/reservation"
 import { createReservation } from "@/lib/booking-api"
 import { useToast } from "@/hooks/use-toast"
-// import { sendConfirmationEmail } from "@/server/actions/email/send-confirmation"
+import { trackBeginBooking, trackReservationComplete } from "@/lib/gtag"
 
 const formSchema = z.object({
   name: z.string().min(1, "お名前を入力してください"),
@@ -30,6 +30,15 @@ interface ReservationFormProps {
 export function ReservationForm({ slot, menu, onSuccess, onCancel }: ReservationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast } = useToast()
+
+  // LP と /booking の両方で、同じフォームの再描画では再送しない。
+  const started = useRef<string | null>(null)
+  useEffect(() => {
+    const key = JSON.stringify([menu.menu_id, slot.date, slot.slot_id])
+    if (started.current === key) return
+    started.current = key
+    trackBeginBooking(menu, slot)
+  }, [menu, slot])
 
   const form = useForm<ReservationFormData>({
     resolver: zodResolver(formSchema),
@@ -68,6 +77,14 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
         })
         return
       }
+
+      // 保存成功が予約確定の時点。確認メールの遅延や失敗を待たずに計測する。
+      trackReservationComplete(menu, {
+        reservation_id: reservationId,
+        date: slot.date,
+        time: slot.start_time,
+        number_of_people: data.number_of_people,
+      })
 
       // 予約確認メールを送信
       const emailData = {
