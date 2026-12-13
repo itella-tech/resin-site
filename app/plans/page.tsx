@@ -66,7 +66,7 @@ export default function PlansPage() {
             <h2 className="font-serif text-2xl font-semibold">石垣島を離れる日でも作れますか？</h2>
             <p className="mt-4 leading-loose">旅行最終日でも体験できます。{workshop.pickup}{workshop.shipping}</p>
             <p className="mt-3 leading-loose">フォトプランではスマートフォンの写真を工房で印刷できます。旅の途中で撮った写真も、印刷して持参する必要はありません。</p>
-            <p className="mt-3 leading-loose">{workshop.drive} <Link href="/#access" className="text-sea-deep underline">駐車場と地図を見る</Link></p>
+            <p className="mt-3 leading-loose">{workshop.drive}{workshop.parking} <Link href="/#access" className="text-sea-deep underline">駐車場と地図を見る</Link></p>
           </section>
         </div>
         <BookingSection />

@@ -1,3 +1,4 @@
+import { workshop } from "@/data/site";
 import { storeInfo } from "../StoreInfo/data";
 
 /** AI検索・比較検討向け：体験の要点を最初に一覧で示す */
@@ -9,7 +10,7 @@ const facts: { label: string; value: string }[] = [
   { label: "定員", value: "各枠1組貸切・4名まで" },
   { label: "対象年齢", value: "5歳以上（小さなお子様はシンプルレジンアートがおすすめ）" },
   { label: "予約", value: "Webまたは電話。空きがあれば当日予約もOK" },
-  { label: "作品の受け取り", value: "レジンの乾燥後、翌日以降にお渡し（配送も可・送料別途）" },
+  { label: "作品の受け取り", value: `${workshop.pickup}${workshop.shipping}` },
   { label: "場所", value: `${storeInfo.address.full}（${storeInfo.address.access}）` },
 ];
 

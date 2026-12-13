@@ -1,3 +1,4 @@
+import { workshop } from "@/data/site";
 export const faqItems = [
   {
     id: "item-1",
@@ -27,7 +28,7 @@ export const faqItems = [
   {
     id: "item-5",
     question: "作品は当日持ち帰れますか？",
-    answer: "レジンの乾燥時間が必要なため、作品は翌日以降のお渡しとなります。ご自宅への配送も承っております（送料別途）。",
+    answer: `${workshop.pickup}${workshop.shipping}`,
   },
   {
     id: "item-6",

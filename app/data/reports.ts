@@ -91,7 +91,7 @@ export const reports: Report[] = [
       },
       {
         q: "作品はその日に持ち帰れる？",
-        a: "レジンを固める時間が必要なため、お渡しは翌日以降です。ご自宅への配送もできます（送料別途）。",
+        a: `${workshop.pickup}${workshop.shipping}`,
       },
     ],
     facts: [

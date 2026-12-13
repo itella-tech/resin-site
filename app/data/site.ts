@@ -34,13 +34,13 @@ export const storeInfo = {
 
 export const workshop = {
   size: "20cm × 30cm",
-  pickup: "レジンを乾かすため、当日はお持ち帰りいただけません。工房でのお渡しは翌日以降です。",
+  pickup: "レジンを乾かすため、当日はお持ち帰りいただけません。工房での受け取りは制作の24時間後からです。",
   shipping: "ご自宅への送料は500円です。体験の2日後を目安に発送します。",
   capacity: "各枠1組貸切で、制作は4名までです。見学の人数制限はありません。",
   children: "制作は5歳から。5歳未満のお子様も同伴できます。",
   sameDay: "Web予約の最終枠は15:00開始です。15:00以降の当日予約は16:00までにお電話でご相談ください。",
   drive: "石垣港離島ターミナルから車で約10分、新石垣空港から車で約20分です。交通状況により前後します。",
-  parking: "駐車場は店舗の隣にあります。",
+  parking: "店舗の隣に駐車場があります（2台分）。",
   mixed: "同じグループで両プランを選べます。Web予約ではどちらか一方を選び、備考欄に各プランの作品数をご記入ください。",
 } as const;
 
@@ -60,7 +60,7 @@ export const facts: { label: string; value: string }[] = [
   { label: "対象年齢", value: workshop.children },
   { label: "予約", value: workshop.sameDay },
   { label: "支払い", value: "体験終了後に現金またはクレジットカードでお支払い" },
-  { label: "作品の受け取り", value: `翌日以降に工房で受け取り、または配送。${workshop.shipping}` },
+  { label: "作品の受け取り", value: `${workshop.pickup}${workshop.shipping}` },
   { label: "場所", value: `${storeInfo.address.full}（${storeInfo.address.access}）` },
 ];
 
@@ -206,7 +206,7 @@ export const faqItems = [
   },
   {
     id: "access",
-    question: "空港や離島ターミナルから車で何分ですか？ 駐車場はありますか？",
+    question: "空港や離島ターミナルから車で何分ですか？ 駐車場は何台分ありますか？",
     answer: `${workshop.drive}${workshop.parking}`,
   },
 ] as const;
