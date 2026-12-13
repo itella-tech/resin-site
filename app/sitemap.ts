@@ -4,13 +4,14 @@ import { getPublishedReports } from "@/data/reports";
 import { SITE_URL } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const workshopUpdated = "2026-12-13";
   return [
-    { url: SITE_URL, priority: 1 },
-    { url: `${SITE_URL}/plans` },
-    { url: `${SITE_URL}/lp` },
+    { url: SITE_URL, lastModified: workshopUpdated, priority: 1 },
+    { url: `${SITE_URL}/plans`, lastModified: workshopUpdated },
+    { url: `${SITE_URL}/lp`, lastModified: workshopUpdated },
     { url: `${SITE_URL}/reports` },
-    { url: `${SITE_URL}/tokushoho`, priority: 0.2 },
-    ...products.map((p) => ({ url: `${SITE_URL}/plans/${p.id}` })),
+    { url: `${SITE_URL}/tokushoho`, lastModified: workshopUpdated, priority: 0.2 },
+    ...products.map((p) => ({ url: `${SITE_URL}/plans/${p.id}`, lastModified: workshopUpdated })),
     ...getPublishedReports().map((r) => ({
       url: `${SITE_URL}/reports/${r.slug}`,
       lastModified: r.updatedAt,

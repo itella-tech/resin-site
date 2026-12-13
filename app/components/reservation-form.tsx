@@ -199,9 +199,9 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
 
         <div>
           <label className="block text-sm font-medium mb-1">
-            人数 <span className="text-destructive">*</span>
+            制作する人数（見学者を除く） <span className="text-destructive">*</span>
           </label>
-          <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="人数">
+          <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="制作する人数（見学者を除く）">
             {Array.from({ length: Math.max(1, slot.capacity) }, (_, i) => i + 1).map((n) => {
               const active = Number(form.watch("number_of_people")) === n
               return (
@@ -231,10 +231,14 @@ export function ReservationForm({ slot, menu, onSuccess, onCancel }: Reservation
           <label htmlFor="notes" className="block text-sm font-medium mb-1">
             備考
           </label>
+          <p id="notes-help" className="mb-2 text-sm text-ink-soft">
+            共同制作やプランの組み合わせをご希望の場合は、内訳をお知らせください。
+          </p>
           <Textarea
             id="notes"
             {...form.register("notes")}
-            placeholder="ご要望等ございましたらご記入ください"
+            aria-describedby="notes-help"
+            placeholder="例：2人で1作品、シンプル1点＋フォト1点など"
           />
           {form.formState.errors.notes && (
             <p className="text-sm text-destructive mt-1">

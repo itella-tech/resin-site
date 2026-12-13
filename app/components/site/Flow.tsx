@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { flowSteps } from "@/data/site";
+import { flowSteps, workshop } from "@/data/site";
 import { SectionHeading } from "./Section";
 
 export function Flow() {
@@ -30,7 +30,7 @@ export function Flow() {
           ))}
         </ol>
         <p className="mt-10 rounded-2xl bg-white px-6 py-4 text-center text-sm leading-relaxed text-ink-soft">
-          レジンを乾かすため、作品は<strong className="text-ink">翌日以降のお渡し</strong>です。島を離れる方には配送も承ります（送料別途）。
+          {workshop.pickup}{workshop.shipping}
         </p>
       </div>
     </section>

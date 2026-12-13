@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { MapPin, Clock, Phone, Instagram } from "lucide-react";
-import { storeInfo } from "@/data/site";
+import { storeInfo, workshop } from "@/data/site";
 import { SectionHeading } from "./Section";
 import { PhoneLink } from "./PhoneLink";
 
@@ -40,7 +40,7 @@ export function Access() {
                     {storeInfo.address.full}
                     <br />
                     <span className="text-sm text-ink-soft">{storeInfo.address.access}</span>
-                    <br />
+                    <p className="mt-2 text-sm leading-relaxed">{workshop.parking}{workshop.drive}</p>
                     <a href={storeInfo.mapLink} target="_blank" rel="noopener noreferrer" className="text-sm text-sea-deep underline underline-offset-4">
                       Googleマップで開く
                     </a>

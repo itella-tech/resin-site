@@ -59,3 +59,22 @@ test("広告LPの正規URLはトップ、個別の予約入力画面は検索対
   assert.equal(canonicalUrl(await get("/lp/normal")), canonical + "/");
   assert.match(await get("/booking"), /<meta name="robots"[^>]*noindex/);
 });
+
+test("体験条件と当日の電話案内が本文にあり、FAQの回答と一致する", async () => {
+  for (const path of ["/", "/lp", "/lp/normal", "/plans", "/plans/1", "/plans/2"]) {
+    const html = await get(path);
+    const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+    for (const fact of ["20cm × 30cm", "送料は500円", "体験の2日後", "5歳未満", "見学の人数制限はありません", "2人で1作品", "15:00以降の当日予約は16:00まで"]) {
+      assert.ok(body.includes(fact), path + " " + fact);
+    }
+    assert.match(body, /id="booking"[\s\S]*?href="tel:0980-82-3522"/);
+    if (path === "/plans") {
+      assert.match(body, /12,500円/);
+      continue;
+    }
+    const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(([, json]) => JSON.parse(json)).find(e => e["@type"] === "FAQPage");
+    assert.ok(faq?.mainEntity.length);
+    for (const q of faq.mainEntity) assert.ok(body.includes(q.acceptedAnswer.text), path + " " + q.name);
+  }
+});

@@ -1,5 +1,6 @@
 "use client"
 
+import { workshop } from "@/data/site";
 import { useState, useEffect, useMemo, useRef } from "react"
 import Image from "next/image"
 import { ReservationForm } from "@/components/reservation-form"
@@ -286,6 +287,7 @@ export function ReservationSection({ defaultMenuId }: { defaultMenuId?: string }
                 )
               })}
         </div>
+        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{workshop.mixed}</p>
         {needMenu && !menu && <p className="mt-2 text-sm font-semibold text-rose-deep">先にプランを選んでください</p>}
       </div>
 

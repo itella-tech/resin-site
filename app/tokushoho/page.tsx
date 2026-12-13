@@ -1,3 +1,4 @@
+import { workshop } from "@/data/site";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -46,7 +47,7 @@ export default function TokushohoPage() {
             
             <div className="border-b pb-4">
               <h2 className="text-xl font-semibold mb-2">体験教室料金</h2>
-              <p className="text-gray-700">各体験教室の詳細ページに記載の料金をご確認ください。</p>
+              <p className="text-gray-700">各体験教室の詳細ページに記載の料金をご確認ください。{workshop.shipping}</p>
             </div>
             
             <div className="border-b pb-4">
@@ -76,7 +77,7 @@ export default function TokushohoPage() {
             
             <div className="border-b pb-4">
               <h2 className="text-xl font-semibold mb-2">参加人数</h2>
-              <p className="text-gray-700">原則として定員の制限は設けておりませんが、定員に達した場合は受付を終了させていただくことがございます。</p>
+              <p className="text-gray-700">{workshop.capacity}</p>
             </div>
             
             <div className="border-b pb-4">

@@ -1,3 +1,5 @@
+import { workshop } from "@/data/site";
+
 /**
  * 体験レポート（工房スタッフが書く一次体験の記事）
  *
@@ -175,7 +177,7 @@ export const reports: Report[] = [
     description:
       "石垣島・れじこら工房のレジンアート体験レポート。小学5年生のお子さんが本物の砂で浜を作り、水色から深い青を重ね、白波の立つ海のアートボードを仕上げました。制作の流れや、親子で三線を弾いた旅のひとこまを紹介します。",
     publishedAt: "2026-12-11",
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-13",
     author: { name: "おじぃ", role: "れじこら工房 スタッフ" },
     planId: 1,
     hero: {
@@ -200,7 +202,7 @@ export const reports: Report[] = [
       },
       {
         q: "作品はその日に持ち帰れる？",
-        a: "レジンを乾かすため、お渡しは翌日以降です。島を離れる場合は配送もできます（送料別途）。この日のご家族も配送を選ばれました。",
+        a: `${workshop.pickup}この日のご家族は配送を選ばれました。${workshop.shipping}`,
       },
     ],
     facts: [

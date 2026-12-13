@@ -32,6 +32,18 @@ export const storeInfo = {
   },
 } as const;
 
+export const workshop = {
+  size: "20cm × 30cm",
+  pickup: "レジンを乾かすため、当日はお持ち帰りいただけません。工房でのお渡しは翌日以降です。",
+  shipping: "ご自宅への送料は500円です。体験の2日後を目安に発送します。",
+  capacity: "各枠1組貸切で、制作は4名までです。見学の人数制限はありません。",
+  children: "制作は5歳から。5歳未満のお子様も同伴できます。",
+  sameDay: "Web予約の最終枠は15:00開始です。15:00以降の当日予約は16:00までにお電話でご相談ください。",
+  drive: "石垣港離島ターミナルから車で約10分、新石垣空港から車で約20分です。交通状況により前後します。",
+  parking: "駐車場は店舗の隣にあります。",
+  mixed: "同じグループで両プランを選べます。Web予約ではどちらか一方を選び、備考欄に各プランの作品数をご記入ください。",
+} as const;
+
 export const slotTimes = ["10:00", "13:00", "15:00"] as const;
 
 /** 冒頭で「何の店か」を一文で答える。AI検索の引用元になりやすい位置に置く */
@@ -41,13 +53,14 @@ export const answerSummary =
 export const facts: { label: string; value: string }[] = [
   { label: "体験内容", value: "石垣島の海をテーマにしたレジンアートボード作り（シンプル／フォトの2プラン）" },
   { label: "料金", value: "シンプルレジンアート 5,000円／フォトレジンアート 7,500円（いずれも1作品あたり・税込）" },
+  { label: "作品サイズ", value: `${workshop.size}（2人で1作品を一緒に作れます）` },
   { label: "所要時間", value: "シンプル 約1時間30分／フォト 約2時間（写真選び・レイアウトを含む）" },
   { label: "開始時刻", value: "10:00／13:00／15:00 の1日3枠" },
-  { label: "定員", value: "各枠1組貸切・4名まで（体験しないお連れ様の見学も可）" },
-  { label: "対象年齢", value: "5歳以上（小さなお子様はシンプルレジンアートがおすすめ）" },
-  { label: "予約", value: "Web・電話・Instagram。空きがあれば当日予約もOK" },
+  { label: "定員", value: workshop.capacity },
+  { label: "対象年齢", value: workshop.children },
+  { label: "予約", value: workshop.sameDay },
   { label: "支払い", value: "体験終了後に現金またはクレジットカードでお支払い" },
-  { label: "作品の受け取り", value: "レジンの乾燥後、翌日以降にお渡し（配送も可・送料別途）" },
+  { label: "作品の受け取り", value: `翌日以降に工房で受け取り、または配送。${workshop.shipping}` },
   { label: "場所", value: `${storeInfo.address.full}（${storeInfo.address.access}）` },
 ];
 
@@ -131,6 +144,16 @@ export const faqItems = [
       "シンプルレジンアート（5,000円・約1時間30分）は、砂浜・海・空を自由に描いて仕上げるアートボードです。フォトレジンアート（7,500円・約2時間）は、お気に入りの写真をハートなどの砂のフレームに入れて、海のアートと組み合わせたフォトフレームを作ります。",
   },
   {
+    id: "share",
+    question: "親子やカップルで1作品を一緒に作れますか？",
+    answer: `はい。2人で1作品を作れます。作品サイズは${workshop.size}です。料金は1作品あたりシンプル5,000円、フォト7,500円（税込）です。`,
+  },
+  {
+    id: "mixed",
+    question: "家族で別々のプランを予約できますか？",
+    answer: workshop.mixed,
+  },
+  {
     id: "duration",
     question: "所要時間はどのくらいですか？",
     answer:
@@ -144,15 +167,15 @@ export const faqItems = [
   },
   {
     id: "reservation",
-    question: "予約は必要ですか？当日でも参加できますか？",
+    question: "当日予約は何時までですか？",
     answer:
-      "事前のご予約がおすすめです。空きがあれば当日のご予約も可能です。予約はこのサイトのWeb予約、お電話（0980-82-3522）、Instagramから受け付けています。",
+      `空きがあれば当日も体験できます。${workshop.sameDay} 電話番号は${storeInfo.tel}です。`,
   },
   {
     id: "kids",
     question: "子どもでも参加できますか？",
     answer:
-      "5歳以上のお子様から参加いただけます。小さなお子様には、工程がシンプルなシンプルレジンアートがおすすめです。スタッフがそばでサポートします。",
+      `${workshop.children} 初めてのお子様には、砂浜や海を描くシンプルレジンアートがおすすめです。`,
   },
   {
     id: "rain",
@@ -161,9 +184,9 @@ export const faqItems = [
   },
   {
     id: "pickup",
-    question: "作品は当日持ち帰れますか？",
+    question: "旅行最終日でも体験できますか？ 作品の受け取り方法は？",
     answer:
-      "レジンを乾かす時間が必要なため、作品は翌日以降のお渡しになります。ご自宅への配送も承っています（送料別途）。",
+      `はい。旅行最終日は配送をご利用ください。${workshop.shipping}${workshop.pickup}`,
   },
   {
     id: "photo",
@@ -179,6 +202,11 @@ export const faqItems = [
   {
     id: "companion",
     question: "体験しない家族や友人も一緒に行けますか？",
-    answer: "はい、お連れ様の見学も歓迎です。大切な方の作品づくりをそばで一緒に楽しめます。",
+    answer: `はい。${workshop.capacity}`,
+  },
+  {
+    id: "access",
+    question: "空港や離島ターミナルから車で何分ですか？ 駐車場はありますか？",
+    answer: `${workshop.drive}${workshop.parking}`,
   },
 ] as const;

@@ -1,3 +1,4 @@
+import { workshop } from "@/data/site";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -55,7 +56,7 @@ export default function RainyDayLP() {
               空きがあれば当日でもご予約いただけます。<a className="font-semibold text-sea-deep underline underline-offset-4" href="#booking">予約欄</a>でプランを選び、今日の日付と「空きあり」の時刻をご確認ください。各回とも貸切なので、先に1組の予約が入ると、その回は満席です。
             </p>
             <p className="mt-3 leading-loose">
-              たとえば午後からなら、13時開始のシンプルプランで14時半頃に仕上がります。作品のお渡しは翌日以降です。
+              たとえば午後からなら、13時開始のシンプルプランで14時半頃に仕上がります。工房でのお渡しは翌日以降です。{workshop.shipping}
               <Link className="text-sea-deep underline underline-offset-4" href="/plans#pickup">今日、島を離れる方への配送案内</Link>
             </p>
           </section>

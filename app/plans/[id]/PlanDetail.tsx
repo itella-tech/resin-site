@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Clock, Users, Baby, CalendarClock } from "lucide-react";
 import { type Product, products } from "@/lib/products";
 import { getReportsForPlan } from "@/data/reports";
-import { faqItems, slotTimes, storeInfo } from "@/data/site";
+import { faqItems, slotTimes, storeInfo, workshop } from "@/data/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -15,7 +15,7 @@ import { Access } from "@/components/site/Access";
 import { StickyCTA } from "@/components/site/StickyCTA";
 import { PhoneLink } from "@/components/site/PhoneLink";
 
-const planFaqIds = ["duration", "slots", "kids", "pickup", "payment", "photo"] as const;
+const planFaqIds = ["share", "mixed", "reservation", "companion", "duration", "slots", "kids", "pickup", "payment", "photo"] as const;
 
 export function PlanDetail({ product: p }: { product: Product }) {
   const other = products.find((x) => x.id !== p.id)!;
@@ -128,7 +128,8 @@ export function PlanDetail({ product: p }: { product: Product }) {
               <h3 className="mt-8 font-serif text-lg font-semibold text-ink">ご案内</h3>
               <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-soft">
                 {p.notes.map((n) => <li key={n}>{n}</li>)}
-                <li>レジンを乾かすため、作品は翌日以降のお渡し（配送可・送料別途）</li>
+                <li>作品サイズは{workshop.size}です。</li>
+                <li>{workshop.pickup}{workshop.shipping}</li>
                 <li>会場：{storeInfo.address.full}（{storeInfo.address.access}）</li>
               </ul>
             </div>
