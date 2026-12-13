@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { ReportsTeaser } from "@/components/ReportsTeaser";
 import { Hero } from "@/components/site/Hero";
 import { Overview } from "@/components/site/Overview";
 import { Plans } from "@/components/site/Plans";
@@ -30,9 +31,9 @@ export default function NormalLP() {
           eyebrow="Make a memory of Ishigaki"
           title={
             <>
-              旅の海を、
+              石垣島の海を、
               <br />
-              持ち帰ろう。
+              レジンアートに。
             </>
           }
           lead="エメラルドの浅瀬、白い波、さらさらの砂浜。石垣島で見た海を、本物の砂とレジンで一枚のアートに。カップルにも家族旅行にも人気の体験です。"
@@ -46,6 +47,7 @@ export default function NormalLP() {
         <Gallery />
         <Flow />
         <Voices />
+        <ReportsTeaser />
         <BookingSection />
         <Faq />
         <Access />

@@ -74,13 +74,18 @@ export function Plans() {
                     href={`/plans/${p.id}`}
                     className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-ink/20 px-5 py-3 font-semibold text-ink transition hover:border-ink/40"
                   >
-                    くわしく見る
+                    <span className="sr-only">{p.name}を</span>くわしく見る
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                 </div>
               </div>
             </article>
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <Link href="/plans" className="font-semibold text-sea-deep underline underline-offset-4">
+            料金・終了時刻・作品の受け取り方法を比較する
+          </Link>
         </div>
       </div>
     </section>

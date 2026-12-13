@@ -53,7 +53,7 @@ export type Report = {
   faq: { q: string; a: string }[];
 };
 
-export const SITE_URL = "https://resi-cola.com";
+export { SITE_URL } from "./site";
 
 export const reports: Report[] = [
   {

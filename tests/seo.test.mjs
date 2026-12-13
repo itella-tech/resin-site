@@ -1,0 +1,61 @@
+// npm run build && npm start の後に node --test tests/seo.test.mjs
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+const base = process.env.SEO_BASE_URL || "http://127.0.0.1:3000";
+const canonical = "https://resi-cola.com";
+
+function canonicalUrl(html) {
+  const href = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  return new URL(href).href;
+}
+
+async function get(path) {
+  const response = await fetch(new URL(path, base), { redirect: "manual" });
+  assert.equal(response.status, 200, path);
+  return response.text();
+}
+
+test("サイトマップの正規URL・見出し・構造化データが初期HTMLにある", async () => {
+  const xml = await get("/sitemap.xml");
+  const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
+    const url = new URL(loc);
+    assert.equal(url.origin, canonical);
+    return url.pathname;
+  });
+  for (const path of ["/", "/plans", "/plans/1", "/plans/2", "/lp"]) assert.ok(paths.includes(path));
+  assert.ok(!paths.includes("/lp/normal") && !paths.includes("/booking"));
+
+  for (const path of paths) {
+    const html = await get(path);
+    assert.equal(canonicalUrl(html), canonical + path);
+    assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/);
+    assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+    const entities = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(([, json]) => JSON.parse(json));
+    const business = entities.find((e) => e["@id"] === canonical + "/#business");
+    assert.ok(business, path);
+    if (path.startsWith("/plans/")) {
+      const plan = entities.find((e) => e["@type"] === "Service");
+      const offer = business.makesOffer.find((o) => o.url === canonical + path);
+      assert.equal(plan.provider["@id"], business["@id"]);
+      assert.equal(plan["@id"], offer.itemOffered["@id"]);
+      assert.equal(plan.offers.price, offer.price);
+      assert.ok(plan.image.length);
+    }
+    if (path.startsWith("/reports/")) {
+      const article = entities.find((e) => e["@type"] === "BlogPosting");
+      assert.equal(article.about["@type"], "Service");
+      assert.equal(article.publisher["@id"], business["@id"]);
+    }
+    if (path === "/plans" || path === "/lp") {
+      assert.ok(html.includes('id="booking"'));
+      for (const time of ["09:50", "11:30", "14:30", "16:30", "17:00"]) assert.ok(html.includes(time));
+    }
+  }
+});
+
+test("広告LPの正規URLはトップ、個別の予約入力画面は検索対象外", async () => {
+  assert.equal(canonicalUrl(await get("/lp/normal")), canonical + "/");
+  assert.match(await get("/booking"), /<meta name="robots"[^>]*noindex/);
+});

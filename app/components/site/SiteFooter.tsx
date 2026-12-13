@@ -31,6 +31,7 @@ export function SiteFooter() {
           </a>
         </address>
         <nav className="grid content-start gap-2 text-sm" aria-label="フッター">
+          <Link href="/plans" className="hover:text-white">料金・時間の比較と作品の受け取り</Link>
           {products.map((p) => (
             <Link key={p.id} href={`/plans/${p.id}`} className="hover:text-white">
               {p.name}

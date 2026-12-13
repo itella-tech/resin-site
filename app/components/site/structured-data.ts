@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, storeInfo, faqItems, slotTimes } from "@/data/site";
 import { products, type Product } from "@/lib/products";
 
-const BUSINESS_ID = `${SITE_URL}/#business`;
+export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 /** 店舗情報。全ページ共通で layout から出す */
 export function localBusinessLd() {
@@ -35,37 +35,48 @@ export function localBusinessLd() {
         closes: "18:00",
       },
     ],
+    hasMap: storeInfo.mapLink,
     sameAs: [storeInfo.instagram],
     isAccessibleForFree: false,
     publicAccess: true,
     touristType: ["カップル", "家族旅行", "子連れ", "雨の日"],
     makesOffer: products.map((p) => ({
-      "@type": "Offer",
-      price: p.price,
-      priceCurrency: "JPY",
-      url: `${SITE_URL}/plans/${p.id}`,
-      itemOffered: { "@type": "Service", name: p.name, description: p.summary },
+      ...planOffer(p),
+      itemOffered: service(p),
     })),
   };
 }
 
-/** プラン詳細ページ用 */
+function planOffer(p: Product) {
+  return {
+    "@type": "Offer",
+    url: `${SITE_URL}/plans/${p.id}`,
+    price: p.price,
+    priceCurrency: "JPY",
+    seller: { "@id": BUSINESS_ID },
+  };
+}
+
+// 料金は1作品単位。日時ごとの空きは予約画面で確認する。
+export function service(p: Product) {
+  const url = `${SITE_URL}/plans/${p.id}`;
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    url,
+    name: `${p.name}体験`,
+    serviceType: "レジンアート体験",
+    description: `${p.summary} 所要時間${p.durationLabel}。開始は${slotTimes.join("・")}、各枠1組貸切（4名まで）。対象年齢${p.age}。`,
+    image: p.images.map((src) => `${SITE_URL}${src}`),
+    provider: { "@id": BUSINESS_ID },
+  };
+}
+
 export function planLd(p: Product) {
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${p.name}体験（石垣島・れじこら工房）`,
-    description: `${p.summary} 所要時間${p.durationLabel}。開始は${slotTimes.join("・")}、各枠1組貸切（4名まで）。対象年齢${p.age}。`,
-    image: p.images.map((src) => `${SITE_URL}${src}`),
-    brand: { "@type": "Brand", name: SITE_NAME },
-    offers: {
-      "@type": "Offer",
-      price: p.price,
-      priceCurrency: "JPY",
-      availability: "https://schema.org/InStock",
-      url: `${SITE_URL}/plans/${p.id}`,
-      seller: { "@id": BUSINESS_ID },
-    },
+    ...service(p),
+    offers: planOffer(p),
   };
 }
 

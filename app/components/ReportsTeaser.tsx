@@ -12,7 +12,7 @@ export function ReportsTeaser() {
         <p className="text-center font-en text-lg italic text-rose">Journal</p>
         <h2 className="mt-1 text-center font-serif text-[1.7rem] font-semibold text-ink md:text-4xl mb-3">体験レポート</h2>
         <p className="text-center text-gray-600 mb-10">スタッフが記録した、実際の体験の一日</p>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className={reports.length === 1 ? "mx-auto max-w-lg" : "grid gap-6 md:grid-cols-2"}>
           {reports.map((r) => (
             <Link key={r.slug} href={`/reports/${r.slug}`} className="group block rounded-[1.75rem] bg-white p-3 shadow-sm ring-1 ring-[#E9DCC8]">
               <div className="relative aspect-[3/2] overflow-hidden rounded-xl">

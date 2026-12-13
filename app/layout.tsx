@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     siteName: "れじこら工房",
     images: [{ url: "/og-image.png", width: 764, height: 537, alt: "れじこら工房のレジンアート作品" }],
   },
+  robots: { googleBot: { "max-image-preview": "large" } },
   twitter: { card: "summary_large_image" },
   icons: {
     icon: [

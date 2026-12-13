@@ -75,7 +75,7 @@ export function PlanDetail({ product: p }: { product: Product }) {
                 <p className="mt-6 flex items-baseline gap-1 font-serif text-ink">
                   <span className="text-4xl font-semibold">{p.price.toLocaleString()}</span>
                   <span>円</span>
-                  <span className="ml-1 text-sm text-ink-soft">／1作品・税込（体験後にカード払い）</span>
+                  <span className="ml-1 text-sm text-ink-soft">／1作品・税込（現金・クレジットカード）</span>
                 </p>
                 <dl className="mt-6 grid grid-cols-2 gap-3">
                   {specs.map((s) => (
@@ -178,7 +178,9 @@ export function PlanDetail({ product: p }: { product: Product }) {
 
         <section className="bg-linen py-14">
           <div className="mx-auto max-w-3xl px-5">
-            <p className="text-center font-en italic text-rose">Another plan</p>
+            <Link href="/plans" className="mb-6 block text-center font-semibold text-sea-deep underline underline-offset-4">
+              2つの体験プランの料金・終了時刻を比較する
+            </Link>
             <Link href={`/plans/${other.id}`} className="mt-3 flex items-center gap-5 rounded-[2rem] bg-white p-4 hover:shadow-md">
               <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-2xl">
                 <Image src={other.images[0]} alt={`${other.name}の作品例`} fill sizes="128px" className="object-cover" />

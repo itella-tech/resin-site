@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BUSINESS_ID, service } from "@/components/site/structured-data";
+import { JsonLd } from "@/components/site/JsonLd";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { products } from "@/lib/products";
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${report.title}｜体験レポート`,
     description: report.description,
     alternates: { canonical: url },
-    robots: report.status === "draft" ? { index: false, follow: false } : undefined,
+    ...(report.status === "draft" ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: "article",
       url,
@@ -86,25 +88,8 @@ export default async function ReportPage({ params }: Props) {
       dateModified: report.updatedAt,
       mainEntityOfPage: url,
       author: { "@type": "Person", name: report.author.name, jobTitle: report.author.role },
-      publisher: {
-        "@type": "LocalBusiness",
-        name: "れじこら工房",
-        url: SITE_URL,
-        telephone: "0980-82-3522",
-        address: {
-          "@type": "PostalAddress",
-          postalCode: "907-0003",
-          addressRegion: "沖縄県",
-          addressLocality: "石垣市",
-          streetAddress: "平得346 OK商店",
-        },
-      },
-      about: {
-        "@type": "Product",
-        name: plan.title,
-        url: `${SITE_URL}/plans/${plan.id}`,
-        offers: { "@type": "Offer", price: plan.price, priceCurrency: "JPY" },
-      },
+      publisher: { "@id": BUSINESS_ID },
+      about: service(plan),
     },
     {
       "@context": "https://schema.org",
@@ -129,7 +114,7 @@ export default async function ReportPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-[#F6EFE6] text-[#26434C]">
       {!isDraft && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={jsonLd} />
       )}
       {isDraft && (
         <div className="bg-amber-300 px-4 py-2 text-center text-sm font-semibold text-amber-950">
