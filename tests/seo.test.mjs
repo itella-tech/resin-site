@@ -101,3 +101,14 @@ test("robots.txt がサイトマップを案内し、連絡先は JavaScript な
   assert.doesNotMatch(html, /href="\/cdn-cgi\/l\/email-protection/);
   assert.ok(html.replace(/<[^>]*>/g, "").includes("info@itella.tech"));
 });
+
+test("ものづくり体験の比較ページに制作事例と予約への導線がある", async () => {
+  const html = (await get("/plans")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.match(html, /<title>石垣島のものづくり体験/);
+  assert.match(html, /<h1\b[^>]*>石垣島のものづくり体験/);
+  assert.match(html, /href="\/reports\/ishigaki-resin-art-family-workshop"/);
+  for (const id of ["times", "pickup", "booking"]) {
+    assert.ok(html.includes(`href="#${id}"`) && html.includes(`id="${id}"`));
+  }
+  for (const price of ["5,000円", "7,500円", "5,500円"]) assert.ok(html.includes(price));
+});

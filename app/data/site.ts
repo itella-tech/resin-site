@@ -32,10 +32,13 @@ export const storeInfo = {
   },
 } as const;
 
+const shippingFee = 500;
+
 export const workshop = {
+  shippingFee,
   size: "20cm × 30cm",
   pickup: "レジンを乾かすため、当日はお持ち帰りいただけません。工房での受け取りは制作の24時間後からです。",
-  shipping: "ご自宅への送料は500円です。体験の2日後を目安に発送します。",
+  shipping: `ご自宅への送料は${shippingFee}円です。体験の2日後を目安に発送します。`,
   capacity: "各枠1組貸切で、制作は4名までです。見学の人数制限はありません。",
   children: "制作は5歳から。5歳未満のお子様も同伴できます。",
   sameDay: "Web予約の最終枠は15:00開始です。15:00以降の当日予約は16:00までにお電話でご相談ください。",

@@ -84,7 +84,7 @@ export function Plans() {
         </div>
         <div className="mt-8 text-center">
           <Link href="/plans" className="font-semibold text-sea-deep underline underline-offset-4">
-            料金・終了時刻・作品の受け取り方法を比較する
+            石垣島のものづくり体験｜作品例・料金・終了時刻を比べる
           </Link>
         </div>
       </div>
