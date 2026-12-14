@@ -37,7 +37,8 @@ export default function TokushohoPage() {
             
             <div className="border-b pb-4">
               <h2 className="text-xl font-semibold mb-2">メールアドレス</h2>
-              <p className="text-gray-700">info@itella.tech</p>
+              {/* Cloudflare が本文を JS 必須の /cdn-cgi/l/email-protection リンクに置換しないようにする */}
+              <p className="text-gray-700">info<span>@</span>itella.tech</p>
             </div>
             
             <div className="border-b pb-4">

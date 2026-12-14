@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://resi-cola.com/sitemap.xml

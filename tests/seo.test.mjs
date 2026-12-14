@@ -90,3 +90,14 @@ test("体験条件と当日の電話案内が本文にあり、FAQの回答と�
     for (const q of faq.mainEntity) assert.ok(body.includes(q.acceptedAnswer.text), path + " " + q.name);
   }
 });
+
+test("robots.txt がサイトマップを案内し、連絡先は JavaScript なしでも読める", async () => {
+  const response = await fetch(new URL("/robots.txt", base), { redirect: "manual" });
+  assert.equal(response.status, 200);
+  assert.doesNotMatch(response.headers.get("cache-control") ?? "", /immutable/i);
+  const robots = await response.text();
+  assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${canonical}/sitemap.xml`));
+  const html = (await get("/tokushoho")).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.doesNotMatch(html, /href="\/cdn-cgi\/l\/email-protection/);
+  assert.ok(html.replace(/<[^>]*>/g, "").includes("info@itella.tech"));
+});
