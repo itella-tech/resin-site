@@ -1,3 +1,4 @@
+import { sanshin } from "@/data/sanshin";
 import { workshop } from "@/data/site";
 
 /**
@@ -46,7 +47,7 @@ export type Report = {
   /** 写真セクションの見出し（省略時「写真が作品になるまで」） */
   galleryTitle?: string;
   /** 当日の流れ */
-  timeline: { time: string; title: string; body: string; image?: ReportImage }[];
+  timeline: { time: string; title: string; body: string; anchor?: string; image?: ReportImage }[];
   /** お客様が実際に聞いた質問 */
   askedOnTheDay: { q: string; a: string };
   /** スタッフのひとこと */
@@ -177,7 +178,7 @@ export const reports: Report[] = [
     description:
       "石垣島・れじこら工房のレジンアート体験レポート。小学5年生のお子さんが本物の砂で浜を作り、水色から深い青を重ね、白波の立つ海のアートボードを仕上げました。制作の流れや、親子で三線を弾いた旅のひとこまを紹介します。",
     publishedAt: "2026-12-11",
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-14",
     author: { name: "おじぃ", role: "れじこら工房 スタッフ" },
     planId: 1,
     hero: {
@@ -194,7 +195,7 @@ export const reports: Report[] = [
       },
       {
         q: "どれくらい時間がかかる？",
-        a: "シンプルレジンアートは約1時間30分です。レジンが固まるのを待つ時間には、三線を弾いてみるなど工房での過ごし方もあります。",
+        a: `シンプルレジンアートは約1時間30分です。制作の途中で、${sanshin.wait}この日は親子で三線を弾きました。`,
       },
       {
         q: "料金は？",
@@ -255,6 +256,7 @@ export const reports: Report[] = [
       },
       {
         time: "44分",
+        anchor: "sanshin",
         title: "待ち時間に、親子で三線",
         body: "レジンの準備を待つ間、スタッフが三線を取り出しました。押さえる場所にシールを貼った初心者用の譜面は、スタッフの手作り。横に読む版と縦に読む版があります。まずお母さんが挑戦し、お子さんも交代で弦をはじいて「わかんないけど、音が鳴るのが楽しい」。お母さんに次の曲を勧めると、返ってきたのはお子さんへの「あなたがメインだから」。そこから役割分担が決まり、お母さんは三線に、お子さんはレジンに集中することに。「パパが三線を習いに行きたいって言ってなかった？」「言ってたよ」という親子の会話も聞こえてきました。",
       },

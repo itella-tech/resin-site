@@ -23,7 +23,7 @@ test("サイトマップの正規URL・見出し・構造化データが初期HT
     assert.equal(url.origin, canonical);
     return url.pathname;
   });
-  for (const path of ["/", "/plans", "/plans/1", "/plans/2", "/lp"]) assert.ok(paths.includes(path));
+  for (const path of ["/", "/plans", "/plans/1", "/plans/2", "/lp", "/stories/sanshin"]) assert.ok(paths.includes(path));
   assert.ok(!paths.includes("/lp/normal") && !paths.includes("/booking"));
 
   for (const path of paths) {
@@ -42,6 +42,18 @@ test("サイトマップの正規URL・見出し・構造化データが初期HT
       assert.equal(plan["@id"], offer.itemOffered["@id"]);
       assert.equal(plan.offers.price, offer.price);
       assert.ok(plan.image.length);
+    }
+    if (path === "/stories/sanshin") {
+      const article = entities.find((e) => e["@type"] === "BlogPosting");
+      assert.equal(article.author["@id"], business["@id"]);
+      assert.equal(article.mainEntityOfPage, canonical + path);
+      assert.match(html, /10〜20分/);
+      assert.match(html, /三線おじぃが歌う八重山の民謡/);
+      assert.match(html, /制作の24時間後/);
+      assert.match(html, /href="\/reports\/ishigaki-resin-art-family-workshop#sanshin"/);
+    }
+    if (path === "/reports/ishigaki-resin-art-family-workshop") {
+      assert.match(html, /id="sanshin"[\s\S]*?href="\/stories\/sanshin"/);
     }
     if (path.startsWith("/reports/")) {
       const article = entities.find((e) => e["@type"] === "BlogPosting");

@@ -1,3 +1,5 @@
+import { sanshin } from "@/data/sanshin";
+import Link from "next/link";
 import Image from "next/image";
 import { flowSteps, workshop } from "@/data/site";
 import { SectionHeading } from "./Section";
@@ -29,6 +31,11 @@ export function Flow() {
             </li>
           ))}
         </ol>
+        <aside className="mt-10 rounded-2xl bg-sea-pale px-6 py-5 leading-loose">
+          <h3 className="font-serif text-xl font-semibold">波をつくる前に、三線をひと弾き</h3>
+          <p>制作の途中で、{sanshin.wait}三線を弾いたり、三線おじぃの歌う八重山民謡を聴いたりして過ごせます。</p>
+          <Link href={sanshin.path} className="text-sea-deep underline underline-offset-4">{sanshin.title}</Link>
+        </aside>
         <p className="mt-10 rounded-2xl bg-white px-6 py-4 text-center text-sm leading-relaxed text-ink-soft">
           {workshop.pickup}{workshop.shipping}
         </p>

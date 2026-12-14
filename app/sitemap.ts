@@ -1,3 +1,4 @@
+import { sanshin } from "@/data/sanshin";
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
 import { getPublishedReports } from "@/data/reports";
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/plans`, lastModified: workshopUpdated },
     { url: `${SITE_URL}/lp`, lastModified: workshopUpdated },
     { url: `${SITE_URL}/reports` },
+    { url: SITE_URL + sanshin.path, lastModified: sanshin.published },
     { url: `${SITE_URL}/tokushoho`, lastModified: workshopUpdated, priority: 0.2 },
     ...products.map((p) => ({ url: `${SITE_URL}/plans/${p.id}`, lastModified: workshopUpdated })),
     ...getPublishedReports().map((r) => ({

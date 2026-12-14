@@ -1,3 +1,4 @@
+import { sanshin } from "@/data/sanshin";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -223,7 +224,7 @@ export default async function ReportPage({ params }: Props) {
               </h2>
               <ol className="relative border-l-2 border-dashed border-[#F7E3DC] pl-8">
                 {report.timeline.map((step) => (
-                  <li key={step.title} className="relative mb-10 last:mb-0">
+                  <li key={step.title} id={step.anchor} className="relative mb-10 scroll-mt-24 last:mb-0">
                     <span className="absolute -left-[2.85rem] top-0 flex h-10 w-10 items-center justify-center rounded-full bg-[#3A8A92] text-[11px] font-bold text-white ring-4 ring-[#F6EFE6]">
                       {step.time}
                     </span>
@@ -231,6 +232,9 @@ export default async function ReportPage({ params }: Props) {
                     <p className="mt-2 leading-loose">
                       <T>{step.body}</T>
                     </p>
+                    {step.anchor === "sanshin" && (
+                      <Link href={sanshin.path} className="mt-3 block text-sea-deep underline underline-offset-4">{sanshin.title}</Link>
+                    )}
                     {step.image && (
                       <Photo img={step.image} className="mt-4" sizes="(max-width: 768px) 100vw, 640px" />
                     )}
