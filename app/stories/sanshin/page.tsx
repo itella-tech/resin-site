@@ -10,13 +10,20 @@ import { sanshin } from "@/data/sanshin";
 
 const { title, path, published } = sanshin;
 const description = "石垣島のれじこら工房で、レジン液の準備を待つ10〜20分。三線を手に取った親子の話と、三線おじぃが歌う八重山民謡を楽しめる工房のひとときをご紹介します。";
+const portrait = {
+  url: "/img/stories/sanshin-ojii.webp",
+  width: 1140,
+  height: 1642,
+  alt: "石垣島の海を描いたレジンアートが並ぶ工房で、三線を弾く三線おじぃ",
+};
 const photo = "/img/reports/ishigaki-resin-white-wave.webp";
 const url = SITE_URL + path;
 
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: path },
-  openGraph: { type: "article", title, description, url, publishedTime: published, images: [photo] },
+  openGraph: { type: "article", title, description, url, publishedTime: published, images: [portrait] },
+  twitter: { card: "summary_large_image", title, description, images: [portrait] },
 };
 
 export default function SanshinStory() {
@@ -27,7 +34,7 @@ export default function SanshinStory() {
       <JsonLd data={breadcrumbLd([{ name: SITE_NAME, path: "/" }, { name: title, path }])} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "BlogPosting", headline: title,
-        description, image: SITE_URL + photo, mainEntityOfPage: url, datePublished: published,
+        description, image: [SITE_URL + portrait.url, SITE_URL + photo], mainEntityOfPage: url, datePublished: published,
         author, publisher: author, inLanguage: "ja",
       }} />
       <main className="bg-shell text-ink">
@@ -35,6 +42,19 @@ export default function SanshinStory() {
           <p className="text-sm font-semibold tracking-widest text-sea-deep">島の読みもの</p>
           <h1 className="mt-4 font-serif text-[clamp(1.5rem,6vw,2.5rem)] font-semibold leading-snug">なぜレジンアート工房に<wbr />三線があるのか</h1>
           <p className="mt-4 text-sm text-ink-soft">文・{SITE_NAME}　<time dateTime={published}>2026年12月14日</time></p>
+          <figure className="mx-auto mt-8 max-w-md">
+            <Image
+              src={portrait.url}
+              alt={portrait.alt}
+              width={portrait.width}
+              height={portrait.height}
+              sizes="(max-width: 488px) calc(100vw - 40px), 448px"
+              priority
+              className="aspect-[4/5] h-auto w-full rounded-2xl object-cover"
+              style={{ objectPosition: "50% 68%" }}
+            />
+            <figcaption className="mt-2 text-center text-sm text-ink-soft">れじこら工房の三線おじぃ</figcaption>
+          </figure>
           <div className="mt-9 space-y-5 leading-loose">
             <p>海の色を塗り終えて、いよいよ白い波をつくる。その前に、少しだけ手を休める時間があります。</p>
             <p>れじこら工房では、{sanshin.wait}その間も、少しでも楽しんでいただきたい。そんな思いから、工房に三線（さんしん）を置いています。</p>
