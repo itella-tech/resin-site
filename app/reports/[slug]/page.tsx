@@ -1,3 +1,4 @@
+import { guides } from "@/data/guides";
 import { sanshin } from "@/data/sanshin";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -291,6 +292,13 @@ export default async function ReportPage({ params }: Props) {
           </div>
         </article>
 
+        {`/reports/${report.slug}` === sanshin.report && (
+          <p className="mx-auto mt-10 max-w-3xl px-5">
+            <Link href={guides.family.path} className="font-semibold text-sea-deep underline underline-offset-4">
+              親子で作る場合の料金と見学・同伴の案内を見る
+            </Link>
+          </p>
+        )}
         {/* CTA */}
         <section className="mx-auto my-16 max-w-3xl px-5">
           <div className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#E9DCC8] md:flex">

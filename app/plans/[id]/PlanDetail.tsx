@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/site/GuideLinks";
 import Link from "next/link";
 import Image from "next/image";
 import { Clock, Users, Baby, CalendarClock } from "lucide-react";
@@ -182,6 +183,7 @@ export function PlanDetail({ product: p }: { product: Product }) {
             <Link href="/plans" className="mb-6 block text-center font-semibold text-sea-deep underline underline-offset-4">
               2つの体験プランの料金・終了時刻を比較する
             </Link>
+            <GuideLinks />
             <Link href={`/plans/${other.id}`} className="mt-3 flex items-center gap-5 rounded-[2rem] bg-white p-4 hover:shadow-md">
               <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-2xl">
                 <Image src={other.images[0]} alt={`${other.name}の作品例`} fill sizes="128px" className="object-cover" />

@@ -112,3 +112,24 @@ test("ものづくり体験の比較ページに制作事例と予約への導�
   }
   for (const price of ["5,000円", "7,500円", "5,500円"]) assert.ok(html.includes(price));
 });
+
+test("親子・カップルのガイドがサイトマップとプラン一覧から辿れ、料金と予約方法を確認できる", async () => {
+  const sitemap = await get("/sitemap.xml");
+  const menus = await Promise.all(["/", "/lp/normal", "/plans", "/plans/1", "/plans/2"].map(get));
+  for (const [path, terms] of [
+    ["/guides/family", ["子ども", "親子2人で1作品", "5歳未満", "10,000円", "小学5年生"]],
+    ["/guides/couples", ["カップル", "手作り体験", "2人でフォト1作品", "12,500円", "15,000円"]],
+  ]) {
+    assert.ok(sitemap.includes(`<loc>${canonical}${path}</loc>`));
+    for (const menu of menus) assert.ok(menu.includes(`href="${path}"`));
+    const html = await get(path);
+    const body = html.split("<main")[1].split("</main>")[0];
+    for (const term of [...terms, "5,000円", "7,500円", "24時間後", 'href="#booking"', 'id="booking"']) {
+      assert.ok(body.includes(term), path + " " + term);
+    }
+    const page = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(([, json]) => JSON.parse(json)).find(e => e["@type"] === "WebPage");
+    assert.equal(page.url, canonicalUrl(html));
+    assert.ok(html.includes(`<title>${page.name}`));
+  }
+});

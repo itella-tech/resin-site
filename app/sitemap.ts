@@ -1,3 +1,4 @@
+import { guides } from "@/data/guides";
 import { sanshin } from "@/data/sanshin";
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
@@ -8,7 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const workshopUpdated = "2026-12-13";
   return [
     { url: SITE_URL, lastModified: workshopUpdated, priority: 1 },
-    { url: `${SITE_URL}/plans`, lastModified: "2026-12-14" },
+    { url: `${SITE_URL}/plans`, lastModified: "2026-12-16" },
+    ...Object.values(guides).map((guide) => ({ url: SITE_URL + guide.path, lastModified: "2026-12-16" })),
     { url: `${SITE_URL}/lp`, lastModified: workshopUpdated },
     { url: `${SITE_URL}/reports` },
     { url: SITE_URL + sanshin.path, lastModified: sanshin.published },

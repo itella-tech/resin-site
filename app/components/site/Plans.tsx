@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/site/GuideLinks";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Users, Baby } from "lucide-react";
@@ -82,6 +83,7 @@ export function Plans() {
             </article>
           ))}
         </div>
+        <GuideLinks />
         <div className="mt-8 text-center">
           <Link href="/plans" className="font-semibold text-sea-deep underline underline-offset-4">
             石垣島のものづくり体験｜作品例・料金・終了時刻を比べる

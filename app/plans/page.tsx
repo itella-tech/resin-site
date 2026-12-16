@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/site/GuideLinks";
 import { getPublishedReports } from "@/data/reports";
 import { sanshin } from "@/data/sanshin";
 import { workshop } from "@/data/site";
@@ -93,6 +94,7 @@ export default function PlansPage() {
               ))}
             </dl>
             <p className="text-sm leading-loose">表示は2人分の合計（税込・送料別）です。{workshop.capacity}{workshop.children}</p>
+            <GuideLinks />
           </section>
           <FamilyExample />
           <WorkshopTimes />
