@@ -133,3 +133,19 @@ test("親子・カップルのガイドがサイトマップとプラン一覧�
     assert.ok(html.includes(`<title>${page.name}`));
   }
 });
+
+test("工房の分析ツールと個人情報の取り扱いを公開ページで確認できる", async () => {
+  const home = await get("/");
+  const policy = await get("/privacy");
+  const analysis = await get("/access-analysis");
+  assert.match(home, /href="\/privacy"/);
+  assert.equal(canonicalUrl(policy), canonical + "/privacy");
+  assert.equal(canonicalUrl(analysis), canonical + "/access-analysis");
+  assert.match(analysis, /href="\/privacy"/);
+  assert.match(policy, /href="\/access-analysis"/);
+  for (const page of [analysis, policy]) {
+    assert.match(page, /れじこら工房アクセス分析/);
+    assert.match(page, /Search Console/);
+    assert.match(page, /Google アナリティクス/);
+  }
+});
