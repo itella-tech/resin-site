@@ -14,13 +14,18 @@ import { Access } from "@/components/site/Access";
 import { StickyCTA } from "@/components/site/StickyCTA";
 import { ReportsTeaser } from "@/components/ReportsTeaser";
 
+const title = "石垣島のレジンアート体験｜1組貸切・1作品5,000円〜";
+const description = "石垣島で雨の日も楽しめる、5歳からのものづくり体験。海を描くボードは約90分、旅の写真を飾るフォトフレームは約120分。親子やカップルで1作品を一緒に作れます。";
+
 export const metadata: Metadata = {
+  title,
+  description,
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",
-    title: "石垣島のレジンアート体験｜れじこら工房",
+    title,
     images: [{ url: "/img/ocean_board_1.webp", alt: "砂浜に白波が寄せる海のレジンアート" }],
-    description: "本物の砂とレジンで、石垣島の海を一枚のアートに。1組貸切・5歳から・雨の日もOKの室内体験。",
+    description,
   },
 };
 
@@ -38,7 +43,7 @@ export default function Home() {
               レジンアート体験
             </>
           }
-          lead="石垣市平得のれじこら工房で、本物の砂と透明なレジンを使い、旅で見た海を描いてみませんか。海のボードは1作品5,000円、スマホの写真を入れるフォトフレームは7,500円です。"
+          lead="本物の砂と透明なレジンで、旅で見た海を描くものづくり体験です。海のボードは1作品5,000円、スマホの写真を飾るフォトフレームは7,500円。2人で1作品も作れます。"
           image={{ src: "/img/ocean_board_1.webp", alt: "白い波が立つ、透明感のある青い海のレジンアート" }}
           tags={["約1時間30分〜2時間", "1組貸切・4名まで", "5歳からOK", "雨の日OK"]}
         />

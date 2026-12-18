@@ -1,3 +1,4 @@
+import { PlanComparisonLink } from "./PlanComparisonLink";
 import Image from "next/image";
 import { CalendarHeart, Phone } from "lucide-react";
 import { AvailabilityBadge } from "@/components/lp/AvailabilityBadge";
@@ -23,8 +24,9 @@ export function Hero({ eyebrow, title, lead, image, tags = [], shape = "arch" }:
             {title}
           </h1>
           <p className="mt-5 leading-loose text-ink-soft md:text-lg">{lead}</p>
+          <PlanComparisonLink />
           {tags.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <ul className="mt-2 flex flex-wrap gap-2">
               {tags.map((t) => (
                 <li key={t} className="rounded-full border border-sea/30 bg-white/70 px-3 py-1 text-sm text-sea-deep">
                   {t}

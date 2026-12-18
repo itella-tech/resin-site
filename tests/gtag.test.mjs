@@ -1,7 +1,7 @@
 // node --experimental-strip-types --test tests/gtag.test.mjs (Node 22.6+)
 import assert from "node:assert/strict";
 import { test, afterEach } from "node:test";
-import { trackBeginBooking, trackReservationComplete, trackPhoneClick } from "../app/lib/gtag.ts";
+import { trackBeginBooking, trackReservationComplete, trackPhoneClick, trackPlanComparison } from "../app/lib/gtag.ts";
 
 const plan = { menu_id: "simple-resin", name: "シンプルレジンアート", price: 5000 };
 const booking = { reservation_id: "test-id", date: "2026-12-12", time: "13:00:00", number_of_people: 3 };
@@ -37,4 +37,12 @@ test("GA4 が例外を投げても広告の送信処理と予約処理は継続�
   } };
   trackReservationComplete(plan, booking);
   assert.deepEqual(sent, ["conversion"]);
+});
+
+test("プラン比較リンクはGA4だけに1回送信する", () => {
+  globalThis.window = {};
+  trackPlanComparison();
+  assert.deepEqual(window.dataLayer.map(args => [...args]), [
+    ["event", "plan_compare_click", { send_to: "G-41H0T9MJSE", link_location: "hero" }],
+  ]);
 });

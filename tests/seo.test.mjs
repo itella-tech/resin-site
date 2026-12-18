@@ -149,3 +149,14 @@ test("工房の分析ツールと個人情報の取り扱いを公開ページ�
     assert.match(page, /Google アナリティクス/);
   }
 });
+
+test("トップと各LPの冒頭から予約前にプランを比較できる", async () => {
+  for (const path of ["/", "/lp/normal", "/lp"]) {
+    const html = (await get(path)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+    const hero = html.split("<main>")[1].split("</section>")[0];
+    assert.match(hero, /<a [^>]*href="\/plans"[^>]*>2つのプランの作品例・料金・時間を比べる/);
+    assert.match(hero, /href="#booking"/);
+    assert.match(hero, /href="tel:/);
+    if (path === "/lp/normal") assert.match(html, /<title>石垣島のものづくり体験｜2人で作れる/);
+  }
+});

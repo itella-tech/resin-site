@@ -14,8 +14,8 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { breadcrumbLd } from "@/components/site/structured-data";
 import { products, yen } from "@/lib/products";
 
-const title = "石垣島のものづくり体験｜海を描くレジンアート2種の料金と時間";
-const description = "石垣島で親子やカップルのものづくり体験。5歳から参加できる1組貸切の室内工房で、本物の砂とレジンを使って海を描きます。1作品5,000円から、約90〜120分。2人で1作品も作れます。作品例と空き状況を確認できます。";
+const title = "石垣島のものづくり体験｜レジンアート2種の料金・時間を比較";
+const description = "海のボードは1作品5,000円・約90分、写真入りは7,500円・約120分。石垣島の貸切工房で5歳から楽しめます。2人で1作品を作る場合の合計料金、作品例、終了時刻、配送方法を確認できます。";
 
 export const metadata: Metadata = {
   title, description,

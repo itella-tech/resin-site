@@ -102,3 +102,8 @@ export function trackPhoneClick(location: string) {
     currency: "JPY",
   });
 }
+
+/** ページ冒頭からプラン比較に進んだ回数。予約・広告の成果には含めない。 */
+export function trackPlanComparison() {
+  sendEvent("plan_compare_click", { send_to: GA4_ID, link_location: "hero" });
+}
