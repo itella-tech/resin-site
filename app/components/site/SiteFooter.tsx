@@ -1,3 +1,4 @@
+import { craftGuide } from "@/data/crafts";
 import { sanshin } from "@/data/sanshin";
 import Link from "next/link";
 import { storeInfo } from "@/data/site";
@@ -40,6 +41,7 @@ export function SiteFooter() {
           ))}
           <Link href="/lp" className="hover:text-white">雨の日の石垣島で体験</Link>
           <Link href="/reports" className="hover:text-white">体験レポート</Link>
+          <Link href={craftGuide.path} className="hover:text-white">島の読みもの｜雨の日のものづくり体験5選</Link>
           <Link href={sanshin.path} className="hover:text-white">島の読みもの｜工房と三線</Link>
           <Link href="/privacy" className="hover:text-white">プライバシーポリシー</Link>
           <Link href="/tokushoho" className="hover:text-white">特定商取引法に基づく表記</Link>

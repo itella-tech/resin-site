@@ -160,3 +160,29 @@ test("トップと各LPの冒頭から予約前にプランを比較できる", 
     if (path === "/lp/normal") assert.match(html, /<title>石垣島のものづくり体験｜2人で作れる/);
   }
 });
+
+test("石垣島のものづくり体験5選から各工房の案内と受け取り方法を確認できる", async () => {
+  const path = "/guides/crafts";
+  const html = await get(path);
+  assert.equal(canonicalUrl(html), canonical + path);
+  assert.ok((await get("/sitemap.xml")).includes(`<loc>${canonical}${path}</loc>`));
+  for (const from of ["/", "/plans", "/lp"]) {
+    assert.ok((await get(from)).split("</main>")[0].includes(`href="${path}"`));
+  }
+  const body = html.split("<article")[1].split("</article>")[0];
+  for (const [id, url] of [
+    ["shisa", "https://takekoubou.com/"],
+    ["minsah", "https://minsah.co.jp/experience/"],
+    ["pottery", "https://rinka-ishigaki.com/utsuwa/"],
+    ["glass", "https://ponte-glass.com/blown-glass/"],
+    ["resin", "/plans"],
+  ]) {
+    assert.ok(body.includes(`href="#${id}"`) && body.includes(`id="${id}"`));
+    assert.ok(body.includes(`href="${url}"`));
+  }
+  for (const term of ["翌々日", "約2か月後", "24時間後", "2027年1月1日", "6,000円"]) assert.ok(body.includes(term));
+  const article = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => JSON.parse(json)).find(e => e["@type"] === "Article");
+  assert.equal(article.mainEntityOfPage, canonical + path);
+  assert.ok(html.includes(`<title>${article.headline}`));
+});
