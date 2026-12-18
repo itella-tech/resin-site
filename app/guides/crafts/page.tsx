@@ -13,7 +13,12 @@ import { SITE_NAME, SITE_URL, workshop } from "@/data/site";
 import { products, yen } from "@/lib/products";
 
 const { title, description, path, published } = craftGuide;
-const photo = "/img/reports/ishigaki-resin-finished-board.webp";
+const photo = {
+  src: "/img/ocean_board_1.webp",
+  alt: "青緑の海から砂浜へ、網目のような白波が広がるレジンアートの作品例",
+  width: 1400,
+  height: 933,
+};
 const [simple, frame] = products;
 
 export const metadata: Metadata = {
@@ -21,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: path },
   openGraph: {
     type: "article", title, description, url: path, publishedTime: published,
-    images: [{ url: photo, alt: "れじこら工房で小学5年生が描いた海のレジンアート" }],
+    images: [{ url: photo.src, alt: photo.alt, width: photo.width, height: photo.height }],
   },
 };
 
@@ -77,11 +82,12 @@ const experiences = [
     body: <>
       <p>私たちの工房では、本物の砂で浜を作り、海の色を重ね、透明なレジンで白波を立てます。ふたりで一枚を作るなら、ひとりが砂浜の形を決め、もうひとりが海の色を選んでみてください。</p>
       <figure>
-        <Image src={photo} width={1600} height={900} sizes="(min-width: 800px) 720px, 94vw" className="h-auto w-full rounded-2xl" alt="斜めに砂浜を配し、青い海に白い波を描いたレジンアート" />
-        <figcaption className="mt-2 text-sm text-ink-soft">雨の日に来てくれた小学5年生の作品。縦でも横でも飾れるように、砂浜を斜めにしました。<Link href={sanshin.report}>親子の制作風景を見る</Link></figcaption>
+        <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 800px) 720px, 94vw" className="h-auto w-full rounded-2xl" />
+        <figcaption className="mt-2 text-sm text-ink-soft">本物の砂を敷いた浜辺に、レジンで細かな波の泡を描いた工房の作品例です。</figcaption>
       </figure>
       <p>5歳から参加でき、2人で1作品なら合計で海のボードが{yen(simple.price)}、スマホの写真を入れるタイプが{yen(frame.price)}です。サイズは{workshop.size}。{workshop.pickup}{workshop.shipping}</p>
       <p>レジン液の準備を待つ10〜20分は、<Link href={sanshin.path}>工房にある三線</Link>に触れてみるのもおすすめです。</p>
+      <p>雨の日に来てくれた小学5年生は、縦でも横でも飾れるように砂浜を斜めにしました。<Link href={sanshin.report}>親子の制作風景と完成作品を見る</Link></p>
     </>,
   },
 ];
@@ -93,7 +99,7 @@ export default function CraftGuide() {
       <JsonLd data={breadcrumbLd([{ name: SITE_NAME, path: "/" }, { name: title, path }])} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Article",
-        headline: title, description, mainEntityOfPage: SITE_URL + path, image: SITE_URL + photo,
+        headline: title, description, mainEntityOfPage: SITE_URL + path, image: SITE_URL + photo.src,
         author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID },
         datePublished: published, inLanguage: "ja",
       }} />
