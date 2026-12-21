@@ -186,3 +186,15 @@ test("石垣島のものづくり体験5選から各工房の案内と受け取�
   assert.equal(article.mainEntityOfPage, canonical + path);
   assert.ok(html.includes(`<title>${article.headline}`));
 });
+
+test("シンプルプランの制作実例と料金が初期HTMLにあり、雨の日と工芸のガイドから直接辿れる", async () => {
+  const page = (await get("/plans/1")).split("<main>")[1].split("</main>")[0];
+  for (const term of ["斜め", "10,000円", "14時30分", "5,500円", "シンプルレジンアートの空き状況を見る"]) {
+    assert.ok(page.includes(term), term);
+  }
+  assert.ok(!(await get("/plans/2")).includes('id="ocean-board"'));
+  for (const from of ["/lp", "/guides/crafts"]) {
+    const main = (await get(from)).split("<main")[1].split("</main>")[0];
+    assert.match(main, /<a [^>]*href="\/plans\/1"[^>]*>[^<]*シンプルレジンアート/);
+  }
+});

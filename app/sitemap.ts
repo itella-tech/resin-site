@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + sanshin.path, lastModified: sanshin.published },
     { url: `${SITE_URL}/privacy`, lastModified: "2026-12-17", priority: 0.2 },
     { url: `${SITE_URL}/tokushoho`, lastModified: workshopUpdated, priority: 0.2 },
-    ...products.map((p) => ({ url: `${SITE_URL}/plans/${p.id}`, lastModified: workshopUpdated })),
+    ...products.map((p) => ({ url: `${SITE_URL}/plans/${p.id}`, lastModified: p.id === 1 ? "2026-12-21" : "2026-12-18" })),
     ...getPublishedReports().map((r) => ({
       url: `${SITE_URL}/reports/${r.slug}`,
       lastModified: r.updatedAt,

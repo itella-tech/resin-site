@@ -85,7 +85,7 @@ const experiences = [
         <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 800px) 720px, 94vw" className="h-auto w-full rounded-2xl" />
         <figcaption className="mt-2 text-sm text-ink-soft">本物の砂を敷いた浜辺に、レジンで細かな波の泡を描いた工房の作品例です。</figcaption>
       </figure>
-      <p>5歳から参加でき、2人で1作品なら合計で海のボードが{yen(simple.price)}、スマホの写真を入れるタイプが{yen(frame.price)}です。サイズは{workshop.size}。{workshop.pickup}{workshop.shipping}</p>
+      <p>5歳から参加でき、2人で1作品なら合計で<Link href="/plans/1">海のボード（シンプルレジンアート）</Link>が{yen(simple.price)}、スマホの写真を入れるタイプが{yen(frame.price)}です。サイズは{workshop.size}。{workshop.pickup}{workshop.shipping}</p>
       <p>レジン液の準備を待つ10〜20分は、<Link href={sanshin.path}>工房にある三線</Link>に触れてみるのもおすすめです。</p>
       <p>雨の日に来てくれた小学5年生は、縦でも横でも飾れるように砂浜を斜めにしました。<Link href={sanshin.report}>親子の制作風景と完成作品を見る</Link></p>
     </>,

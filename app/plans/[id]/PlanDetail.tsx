@@ -2,7 +2,7 @@ import { GuideLinks } from "@/components/site/GuideLinks";
 import Link from "next/link";
 import Image from "next/image";
 import { Clock, Users, Baby, CalendarClock } from "lucide-react";
-import { type Product, products } from "@/lib/products";
+import { type Product, products, yen } from "@/lib/products";
 import { getReportsForPlan } from "@/data/reports";
 import { faqItems, slotTimes, storeInfo, workshop } from "@/data/site";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -136,6 +136,30 @@ export function PlanDetail({ product: p }: { product: Product }) {
             </div>
           </div>
         </section>
+
+        {p.id === 1 && (
+          <section aria-labelledby="ocean-board" className="bg-shell pb-14 md:pb-20">
+            <div className="mx-auto max-w-5xl px-5">
+              <h2 id="ocean-board" className="font-serif text-2xl font-semibold text-ink">石垣島の海を一枚のボードに。砂浜と波をどう描く？</h2>
+              <div className="mt-6 grid gap-6 md:grid-cols-2">
+                <figure>
+                  <Image src="/img/reports/ishigaki-resin-sand-beach.webp" alt="木のボードに砂を落として斜めの海岸線を作る手元" width={1600} height={1067} className="h-auto w-full rounded-2xl" />
+                  <figcaption className="mt-3 leading-loose text-ink-soft">まずは砂浜の形から。初めて挑戦した小学5年生は、縦にも横にも飾れるよう、海岸線を斜めに引きました。</figcaption>
+                </figure>
+                <figure>
+                  <Image src="/img/reports/ishigaki-resin-white-wave.webp" alt="青く塗った海にスタッフが温風で白い波を広げる様子" width={1600} height={1067} className="h-auto w-full rounded-2xl" />
+                  <figcaption className="mt-3 leading-loose text-ink-soft">浅瀬の水色から沖の深い青へと色を重ね、仕上げに白波を立てます。この日は1本目をスタッフが実演し、2本目からはお子さんが白いレジンを垂らしました。</figcaption>
+                </figure>
+              </div>
+              <div className="mt-7 rounded-2xl bg-linen p-6 text-ink">
+                <h3 className="font-semibold">2人で作る場合の料金と、帰りの時間の目安</h3>
+                <p className="mt-2 leading-loose">親子やカップルで{workshop.size}のボードを1枚作るなら合計{yen(p.price)}、1人1枚ずつなら合計{yen(p.price * 2)}です（税込・送料別）。共同制作のときは、予約の備考欄に「2人で1作品」とお書きください。</p>
+                <p className="mt-2 leading-loose">13時の回なら12時50分にご来店いただき、14時30分ごろに制作終了です。作品を乾かす時間が必要なので、翌朝に島を離れる方には配送をおすすめします。1作品を配送する場合は送料込みで{yen(p.price + workshop.shippingFee)}です。</p>
+                <a href="#booking" className="mt-4 inline-block font-semibold text-sea-deep underline underline-offset-4">シンプルレジンアートの空き状況を見る</a>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="bg-shell pb-16 md:pb-20">
           <div className="mx-auto max-w-3xl px-5">
