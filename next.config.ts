@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     config.externals = [...(config.externals || []), 'bufferutil', 'utf-8-validate'];
     return config;
   },
+  async redirects() {
+    return [{ source: '/lp/normal', destination: '/', permanent: true }];
+  },
   async headers() {
     return [
       {

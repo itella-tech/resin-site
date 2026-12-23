@@ -67,13 +67,28 @@ test("サイトマップの正規URL・見出し・構造化データが初期HT
   }
 });
 
-test("広告LPの正規URLはトップ、個別の予約入力画面は検索対象外", async () => {
-  assert.equal(canonicalUrl(await get("/lp/normal")), canonical + "/");
+test("旧通常LPは広告パラメータを維持してトップに恒久転送する", async () => {
+  for (const query of ["", "?utm_source=google&utm_campaign=sea%20art&gclid=abc123"]) {
+    const url = new URL("/lp/normal" + query, base);
+    const response = await fetch(url, { redirect: "manual" });
+    assert.equal(response.status, 308);
+    const target = new URL(response.headers.get("location"), url);
+    assert.equal(target.origin, url.origin);
+    assert.equal(target.pathname, "/");
+    assert.equal(target.searchParams.toString(), url.searchParams.toString());
+    assert.equal(target.hash, "");
+    const home = await get(target.pathname + target.search);
+    assert.equal(canonicalUrl(home), canonical + "/");
+    assert.match(home, /id="booking"/);
+  }
+});
+
+test("個別の予約入力画面は検索対象外", async () => {
   assert.match(await get("/booking"), /<meta name="robots"[^>]*noindex/);
 });
 
 test("体験条件と当日の電話案内が本文にあり、FAQの回答と一致する", async () => {
-  for (const path of ["/", "/lp", "/lp/normal", "/plans", "/plans/1", "/plans/2"]) {
+  for (const path of ["/", "/lp", "/plans", "/plans/1", "/plans/2"]) {
     const html = await get(path);
     const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
     for (const fact of ["制作の24時間後から", "店舗の隣に駐車場があります（2台分）", "20cm × 30cm", "送料は500円", "体験の2日後", "5歳未満", "見学の人数制限はありません", "2人で1作品", "15:00以降の当日予約は16:00まで"]) {
@@ -115,7 +130,7 @@ test("ものづくり体験の比較ページに制作事例と予約への導�
 
 test("親子・カップルのガイドがサイトマップとプラン一覧から辿れ、料金と予約方法を確認できる", async () => {
   const sitemap = await get("/sitemap.xml");
-  const menus = await Promise.all(["/", "/lp/normal", "/plans", "/plans/1", "/plans/2"].map(get));
+  const menus = await Promise.all(["/", "/plans", "/plans/1", "/plans/2"].map(get));
   for (const [path, terms] of [
     ["/guides/family", ["子ども", "親子2人で1作品", "5歳未満", "10,000円", "小学5年生"]],
     ["/guides/couples", ["カップル", "手作り体験", "2人でフォト1作品", "12,500円", "15,000円"]],
@@ -150,14 +165,14 @@ test("工房の分析ツールと個人情報の取り扱いを公開ページ�
   }
 });
 
-test("トップと各LPの冒頭から予約前にプランを比較できる", async () => {
-  for (const path of ["/", "/lp/normal", "/lp"]) {
+test("トップと雨の日LPの冒頭から予約前にプランを比較できる", async () => {
+  for (const path of ["/", "/lp"]) {
     const html = (await get(path)).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
     const hero = html.split("<main>")[1].split("</section>")[0];
     assert.match(hero, /<a [^>]*href="\/plans"[^>]*>2つのプランの作品例・料金・時間を比べる/);
     assert.match(hero, /href="#booking"/);
     assert.match(hero, /href="tel:/);
-    if (path === "/lp/normal") assert.match(html, /<title>石垣島のものづくり体験｜2人で作れる/);
+    if (path === "/") assert.match(html, /<title>石垣島のものづくり体験｜2人で作れる/);
   }
 });
 

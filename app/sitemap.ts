@@ -9,7 +9,7 @@ import { SITE_URL } from "@/data/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const workshopUpdated = "2026-12-13";
   return [
-    { url: SITE_URL, lastModified: "2026-12-18", priority: 1 },
+    { url: SITE_URL, lastModified: "2026-12-23", priority: 1 },
     { url: `${SITE_URL}/plans`, lastModified: "2026-12-18" },
     { url: SITE_URL + craftGuide.path, lastModified: craftGuide.published },
     ...Object.values(guides).map((guide) => ({ url: SITE_URL + guide.path, lastModified: "2026-12-16" })),
