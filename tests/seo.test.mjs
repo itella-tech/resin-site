@@ -146,6 +146,10 @@ test("親子・カップルのガイドがサイトマップとプラン一覧�
       .flatMap(([, json]) => JSON.parse(json)).find(e => e["@type"] === "WebPage");
     assert.equal(page.url, canonicalUrl(html));
     assert.ok(html.includes(`<title>${page.name}`));
+    if (path === "/guides/family") {
+      assert.match(html, /<title>石垣島で子どもとものづくり体験｜5歳から1組貸切・5,000円〜/);
+      assert.match(html, /<meta name="description" content="[^"]*税込5,000円・約90分から[^"]*"/);
+    }
   }
 });
 

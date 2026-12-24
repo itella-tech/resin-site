@@ -12,7 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified: "2026-12-23", priority: 1 },
     { url: `${SITE_URL}/plans`, lastModified: "2026-12-18" },
     { url: SITE_URL + craftGuide.path, lastModified: craftGuide.published },
-    ...Object.values(guides).map((guide) => ({ url: SITE_URL + guide.path, lastModified: "2026-12-16" })),
+    ...Object.values(guides).map((guide) => ({
+      url: SITE_URL + guide.path,
+      lastModified: guide.path === "/guides/family" ? "2026-12-24" : "2026-12-16",
+    })),
     { url: `${SITE_URL}/lp`, lastModified: "2026-12-18" },
     { url: `${SITE_URL}/reports` },
     { url: SITE_URL + sanshin.path, lastModified: sanshin.published },
